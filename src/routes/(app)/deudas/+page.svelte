@@ -233,9 +233,7 @@
 	</section>
 
 	<a href="/deudas/nueva" class={buttonClass('primary', 'lg', true, 'lg:hidden')}>
-		<span
-			class="flex size-6 items-center justify-center rounded-full border-2 border-hero-foreground/70"
-		>
+		<span class="flex size-6 items-center justify-center rounded-full border-2 border-current/70">
 			<Icon name="add" size={16} />
 		</span>
 		Registrar deuda / cuota
