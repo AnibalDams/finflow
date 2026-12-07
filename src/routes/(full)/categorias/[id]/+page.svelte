@@ -2,6 +2,7 @@
 	import { enhance } from '$app/forms';
 	import PageHeader from '#lib/components/app/PageHeader.svelte';
 	import ColorPicker from '#lib/components/ui/ColorPicker.svelte';
+	import ConfirmDialog from '#lib/components/ui/ConfirmDialog.svelte';
 	import Icon from '#lib/components/ui/Icon.svelte';
 	import IconPicker from '#lib/components/ui/IconPicker.svelte';
 	import SegmentedControl from '#lib/components/ui/SegmentedControl.svelte';
@@ -26,11 +27,18 @@
 	let deleting = $state(false);
 	let archiveSaving = $state(false);
 
-	function confirmDelete(event: MouseEvent): void {
-		const button = event.currentTarget as HTMLButtonElement;
-		if (!window.confirm(`¿Eliminar la categoría ${category.name}?`)) return;
+	let confirmOpen = $state(false);
+	let pendingForm = $state<HTMLFormElement | null>(null);
+
+	function requestDelete(event: MouseEvent): void {
+		pendingForm = (event.currentTarget as HTMLButtonElement).form;
+		confirmOpen = true;
+	}
+
+	function performDelete(): void {
+		if (deleting || !pendingForm) return;
 		deleting = true;
-		button.form?.requestSubmit();
+		pendingForm.requestSubmit();
 	}
 </script>
 
@@ -154,7 +162,7 @@
 				type="button"
 				class={buttonClass('danger', 'md', true)}
 				disabled={deleting}
-				onclick={confirmDelete}
+				onclick={requestDelete}
 			>
 				{#if deleting}
 					<Icon name="progress_activity" size={18} class="animate-spin" />
@@ -166,3 +174,12 @@
 		</form>
 	</section>
 </div>
+
+<ConfirmDialog
+	bind:open={confirmOpen}
+	title={`¿Eliminar la categoría ${category.name}?`}
+	message="Esta acción no se puede deshacer."
+	icon="delete"
+	confirmLabel="Eliminar"
+	onconfirm={performDelete}
+/>

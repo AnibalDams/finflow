@@ -5,6 +5,7 @@
 	import AccountSelect from '#lib/components/ui/AccountSelect.svelte';
 	import AmountField from '#lib/components/ui/AmountField.svelte';
 	import CategoryPicker from '#lib/components/ui/CategoryPicker.svelte';
+	import ConfirmDialog from '#lib/components/ui/ConfirmDialog.svelte';
 	import DateField from '#lib/components/ui/DateField.svelte';
 	import ReceiptField from '#lib/components/ui/ReceiptField.svelte';
 	import TagInput from '#lib/components/ui/TagInput.svelte';
@@ -71,12 +72,18 @@
 		)
 	);
 
-	function confirmDelete(event: SubmitEvent): void {
-		if (!window.confirm('¿Eliminar este movimiento? Esta acción no se puede deshacer.')) {
-			event.preventDefault();
-			return;
-		}
+	let confirmOpen = $state(false);
+	let pendingForm = $state<HTMLFormElement | null>(null);
+
+	function requestDelete(event: MouseEvent): void {
+		pendingForm = (event.currentTarget as HTMLButtonElement).form;
+		confirmOpen = true;
+	}
+
+	function performDelete(): void {
+		if (deleting || !pendingForm) return;
 		deleting = true;
+		pendingForm.requestSubmit();
 	}
 </script>
 
@@ -275,9 +282,13 @@
 		method="POST"
 		action="?/delete"
 		use:enhance={enhanceForm({ success: 'Movimiento eliminado' })}
-		onsubmit={confirmDelete}
 	>
-		<button type="submit" class={buttonClass('danger', 'lg', true)} disabled={deleting}>
+		<button
+			type="button"
+			class={buttonClass('danger', 'lg', true)}
+			disabled={deleting}
+			onclick={requestDelete}
+		>
 			{#if deleting}
 				<Icon name="progress_activity" size={20} class="animate-spin" />
 			{:else}
@@ -287,3 +298,12 @@
 		</button>
 	</form>
 </div>
+
+<ConfirmDialog
+	bind:open={confirmOpen}
+	title="¿Eliminar este movimiento?"
+	message="Esta acción no se puede deshacer."
+	icon="delete"
+	confirmLabel="Eliminar"
+	onconfirm={performDelete}
+/>

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { goto } from '$app/navigation';
+	import ConfirmDialog from '#lib/components/ui/ConfirmDialog.svelte';
 	import Icon from '#lib/components/ui/Icon.svelte';
 	import { cn } from '#lib/utils/cn';
 
@@ -29,14 +30,28 @@
 		dirty = false
 	}: Props = $props();
 
-	function goBack(): void {
-		if (dirty && !window.confirm('Hay cambios sin guardar. ¿Salir de todos modos?')) return;
+	let confirmOpen = $state(false);
+
+	function navigate(): void {
 		if (backHref) {
 			goto(backHref);
 			return;
 		}
 		if (window.history.length > 1) window.history.back();
 		else goto('/');
+	}
+
+	function goBack(): void {
+		if (dirty) {
+			confirmOpen = true;
+			return;
+		}
+		navigate();
+	}
+
+	function confirmLeave(): void {
+		confirmOpen = false;
+		navigate();
 	}
 </script>
 
@@ -71,3 +86,14 @@
 		</div>
 	</div>
 </header>
+
+<ConfirmDialog
+	bind:open={confirmOpen}
+	title="¿Salir sin guardar?"
+	message="Perderás los cambios que no has guardado."
+	icon="warning"
+	tone="warning"
+	confirmLabel="Salir sin guardar"
+	cancelLabel="Seguir editando"
+	onconfirm={confirmLeave}
+/>

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { acceptConfirm, login } from './helpers';
+import { confirmSheet, login } from './helpers';
 
 test('crea una categoría con el buscador de iconos, la edita y la elimina', async ({ page }) => {
 	const name = `Categoría E2E ${Date.now()}`;
@@ -50,9 +50,9 @@ test('crea una categoría con el buscador de iconos, la edita y la elimina', asy
 	await expect(updated.locator('.material-symbols-outlined').first()).toHaveText('pets');
 
 	// Limpieza: sin movimientos asociados se puede eliminar.
-	acceptConfirm(page);
 	await updated.click();
 	await page.getByRole('button', { name: 'Eliminar categoría' }).click();
+	await confirmSheet(page);
 	await expect(page).toHaveURL(/\/cuentas\?tab=categorias/);
 	await expect(page.getByText(name)).toHaveCount(0);
 });

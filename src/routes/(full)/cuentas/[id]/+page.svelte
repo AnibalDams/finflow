@@ -2,6 +2,7 @@
 	import { enhance } from '$app/forms';
 	import PageHeader from '#lib/components/app/PageHeader.svelte';
 	import AmountField from '#lib/components/ui/AmountField.svelte';
+	import ConfirmDialog from '#lib/components/ui/ConfirmDialog.svelte';
 	import Icon from '#lib/components/ui/Icon.svelte';
 	import IconPicker from '#lib/components/ui/IconPicker.svelte';
 	import OptionCards from '#lib/components/ui/OptionCards.svelte';
@@ -38,11 +39,18 @@
 		icon: ACCOUNT_KIND_ICONS[value]
 	}));
 
-	function confirmDelete(event: MouseEvent): void {
-		const button = event.currentTarget as HTMLButtonElement;
-		if (!window.confirm(`¿Eliminar la cuenta ${account.name}?`)) return;
+	let confirmOpen = $state(false);
+	let pendingForm = $state<HTMLFormElement | null>(null);
+
+	function requestDelete(event: MouseEvent): void {
+		pendingForm = (event.currentTarget as HTMLButtonElement).form;
+		confirmOpen = true;
+	}
+
+	function performDelete(): void {
+		if (deleting || !pendingForm) return;
 		deleting = true;
-		button.form?.requestSubmit();
+		pendingForm.requestSubmit();
 	}
 </script>
 
@@ -181,7 +189,7 @@
 					type="button"
 					class={buttonClass('danger', 'md', true)}
 					disabled={deleting}
-					onclick={confirmDelete}
+					onclick={requestDelete}
 				>
 					{#if deleting}
 						<Icon name="progress_activity" size={18} class="animate-spin" />
@@ -194,3 +202,12 @@
 		{/if}
 	</section>
 </div>
+
+<ConfirmDialog
+	bind:open={confirmOpen}
+	title={`¿Eliminar la cuenta ${account.name}?`}
+	message="Esta acción no se puede deshacer."
+	icon="delete"
+	confirmLabel="Eliminar"
+	onconfirm={performDelete}
+/>

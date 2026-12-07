@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { acceptConfirm, login } from './helpers';
+import { confirmSheet, login } from './helpers';
 
 test('registra un gasto, lo edita y lo elimina desde el detalle', async ({ page }) => {
 	const concept = `Café E2E ${Date.now()}`;
@@ -22,8 +22,8 @@ test('registra un gasto, lo edita y lo elimina desde el detalle', async ({ page 
 	await expect(page.getByLabel('Concepto o nota')).toHaveValue(edited);
 
 	// Y eliminarlo definitivamente.
-	acceptConfirm(page);
 	await page.getByRole('button', { name: 'Eliminar movimiento' }).click();
+	await confirmSheet(page);
 
 	await expect(page).toHaveURL(/\/movimientos(\?.*)?$/);
 	await expect(page.getByText(edited)).toHaveCount(0);

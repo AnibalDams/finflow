@@ -2,6 +2,7 @@
 	import { enhance } from '$app/forms';
 	import Icon from '#lib/components/ui/Icon.svelte';
 	import ProgressBar from '#lib/components/ui/ProgressBar.svelte';
+	import ConfirmDialog from '#lib/components/ui/ConfirmDialog.svelte';
 	import { buttonClass } from '#lib/components/ui/button-styles';
 	import { cn } from '#lib/utils/cn';
 	import { enhanceForm } from '#lib/utils/enhance';
@@ -101,10 +102,20 @@
 		return { label: 'Al día', tone: 'bg-secondary/10 text-secondary' };
 	}
 
-	function confirmPayment(event: MouseEvent, debt: Debt): void {
-		const button = event.currentTarget as HTMLButtonElement;
-		const message = `¿Registrar el pago de ${formatMoney(debt.installmentAmount, data.currency)} para ${debt.name}?`;
-		if (window.confirm(message)) button.form?.requestSubmit();
+	let confirmOpen = $state(false);
+	let pendingDebt = $state<Debt | null>(null);
+	let paymentForm = $state<HTMLFormElement | null>(null);
+
+	function requestPayment(event: MouseEvent, debt: Debt): void {
+		pendingDebt = debt;
+		paymentForm = (event.currentTarget as HTMLButtonElement).form;
+		confirmOpen = true;
+	}
+
+	function performPayment(): void {
+		const form = paymentForm;
+		paymentForm = null;
+		form?.requestSubmit();
 	}
 </script>
 
@@ -222,9 +233,7 @@
 	</section>
 
 	<a href="/deudas/nueva" class={buttonClass('primary', 'lg', true, 'lg:hidden')}>
-		<span
-			class="flex size-6 items-center justify-center rounded-full border-2 border-hero-foreground/70"
-		>
+		<span class="flex size-6 items-center justify-center rounded-full border-2 border-current/70">
 			<Icon name="add" size={16} />
 		</span>
 		Registrar deuda / cuota
@@ -392,7 +401,7 @@
 								type="button"
 								class={buttonClass(urgent ? 'primary' : 'tonal', 'md', true)}
 								disabled={payingId === debt.id}
-								onclick={(event) => confirmPayment(event, debt)}
+								onclick={(event) => requestPayment(event, debt)}
 							>
 								{#if payingId === debt.id}
 									<Icon name="progress_activity" size={18} class="animate-spin" />
@@ -469,3 +478,17 @@
 		</section>
 	{/if}
 </div>
+
+<ConfirmDialog
+	bind:open={confirmOpen}
+	title={pendingDebt
+		? `¿Registrar el pago de ${formatMoney(pendingDebt.installmentAmount, data.currency)}?`
+		: '¿Registrar el pago?'}
+	message={pendingDebt
+		? `${pendingDebt.name} · se creará el gasto asociado.`
+		: 'Se creará el gasto asociado.'}
+	icon="payments"
+	tone="info"
+	confirmLabel="Pagar cuota"
+	onconfirm={performPayment}
+/>
