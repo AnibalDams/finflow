@@ -11,6 +11,8 @@
 		open?: boolean;
 		children?: Snippet;
 		footer?: Snippet;
+		/** Sustituye la cabecera por defecto (título + subtítulo + cerrar). */
+		header?: Snippet<[{ close: () => void }]>;
 		/** Elemento que recupera el foco al cerrar; si se omite, el activo al abrir. */
 		returnFocus?: HTMLElement | null;
 		onclose?: () => void;
@@ -22,6 +24,7 @@
 		open = $bindable(false),
 		children,
 		footer,
+		header,
 		returnFocus = null,
 		onclose
 	}: Props = $props();
@@ -122,29 +125,35 @@
 			in:fly={{ y: 48, duration: motionDuration(220), easing: cubicOut }}
 			out:fly={{ y: 64, duration: motionDuration(160), easing: cubicIn }}
 		>
-			<header class="flex items-start justify-between gap-3 px-5 pt-5 pb-3">
-				<div class="min-w-0">
-					<h2 class="text-title-md text-ink">{title}</h2>
-					{#if subtitle}
-						<p class="text-body-sm text-muted">{subtitle}</p>
-					{/if}
-				</div>
-				<button
-					type="button"
-					class="flex size-9 shrink-0 items-center justify-center rounded-full text-on-surface-variant transition hover:bg-level-1"
-					aria-label="Cerrar"
-					onclick={close}
-				>
-					<Icon name="close" size={20} />
-				</button>
-			</header>
+			{#if header}
+				{@render header({ close })}
+			{:else}
+				<header class="flex items-start justify-between gap-3 px-5 pt-5 pb-3">
+					<div class="min-w-0">
+						<h2 class="text-title-md text-ink">{title}</h2>
+						{#if subtitle}
+							<p class="text-body-sm text-muted">{subtitle}</p>
+						{/if}
+					</div>
+					<button
+						type="button"
+						class="flex size-9 shrink-0 items-center justify-center rounded-full text-on-surface-variant transition hover:bg-level-1"
+						aria-label="Cerrar"
+						onclick={close}
+					>
+						<Icon name="close" size={20} />
+					</button>
+				</header>
+			{/if}
 
-			<div class="min-h-0 flex-1 overflow-y-auto px-5 pb-4">
-				{@render children?.()}
-			</div>
+			{#if children}
+				<div class="min-h-0 flex-1 overflow-y-auto px-5 pb-4">
+					{@render children()}
+				</div>
+			{/if}
 
 			{#if footer}
-				<footer class="border-t border-hairline px-5 pt-3 pb-4 pb-safe">
+				<footer class="px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
 					{@render footer()}
 				</footer>
 			{/if}

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { acceptConfirm, login } from './helpers';
+import { confirmSheet, login } from './helpers';
 
 // El servidor de las pruebas corre en UTC y el navegador en UTC-4: reproduce
 // el desfase de zona horaria de producción.
@@ -47,8 +47,8 @@ test('guarda la hora local y agrupa el movimiento bajo "Hoy"', async ({ page }) 
 	await expect(page.getByText(/01:12/)).toBeVisible();
 	await expect(page.getByText(/^Hoy,/).first()).toBeVisible();
 
-	acceptConfirm(page);
 	await page.getByRole('button', { name: 'Eliminar movimiento' }).click();
+	await confirmSheet(page);
 	await expect(page).toHaveURL(/\/movimientos(\?.*)?$/);
 	await expect(page.getByText(concept)).toHaveCount(0);
 });

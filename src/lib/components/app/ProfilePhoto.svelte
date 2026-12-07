@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import Icon from '#lib/components/ui/Icon.svelte';
+	import ConfirmDialog from '#lib/components/ui/ConfirmDialog.svelte';
 	import { buttonClass } from '#lib/components/ui/button-styles';
 	import { enhanceForm } from '#lib/utils/enhance';
 
@@ -27,8 +28,18 @@
 		if (fileInput) fileInput.value = '';
 	}
 
-	function confirmRemove(event: SubmitEvent): void {
-		if (!window.confirm('¿Quitar tu foto de perfil?')) event.preventDefault();
+	let confirmOpen = $state(false);
+	let pendingForm = $state<HTMLFormElement | null>(null);
+
+	function requestRemove(event: MouseEvent): void {
+		pendingForm = (event.currentTarget as HTMLButtonElement).form;
+		confirmOpen = true;
+	}
+
+	function performRemove(): void {
+		if (removing || !pendingForm) return;
+		removing = true;
+		pendingForm.requestSubmit();
 	}
 </script>
 
@@ -96,9 +107,13 @@
 						onStart: () => (removing = true),
 						onFinish: () => (removing = false)
 					})}
-					onsubmit={confirmRemove}
 				>
-					<button type="submit" class={buttonClass('ghost', 'sm')} disabled={removing}>
+					<button
+						type="button"
+						class={buttonClass('ghost', 'sm')}
+						disabled={removing}
+						onclick={requestRemove}
+					>
 						{#if removing}
 							<Icon name="progress_activity" size={16} class="animate-spin" />
 						{:else}
@@ -113,3 +128,12 @@
 
 	<p class="text-body-sm text-muted">PNG, JPG o WEBP · máximo 5 MB.</p>
 </section>
+
+<ConfirmDialog
+	bind:open={confirmOpen}
+	title="¿Quitar tu foto de perfil?"
+	message="Podrás subir otra cuando quieras."
+	icon="account_circle"
+	confirmLabel="Quitar foto"
+	onconfirm={performRemove}
+/>

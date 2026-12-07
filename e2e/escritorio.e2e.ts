@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { acceptConfirm, login } from './helpers';
+import { confirmSheet, login } from './helpers';
 
 test.describe('escritorio', () => {
 	test.use({ viewport: { width: 1440, height: 900 } });
@@ -84,8 +84,8 @@ test.describe('escritorio', () => {
 		// La hora elegida llega al detalle sin desfase.
 		await expect(page.getByText(/01:12/)).toBeVisible();
 
-		acceptConfirm(page);
 		await page.getByRole('button', { name: 'Eliminar movimiento' }).click();
+		await confirmSheet(page);
 		await expect(page).toHaveURL(/\/movimientos(\?.*)?$/);
 		await expect(page.getByText(concept)).toHaveCount(0);
 	});

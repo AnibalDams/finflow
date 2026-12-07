@@ -24,9 +24,15 @@ export async function login(page: Page): Promise<void> {
 	await expect(page.getByRole('heading', { name: /Hola,/ })).toBeVisible({ timeout: 20_000 });
 }
 
-/** Acepta los `window.confirm` que aparezcan (borrados y pagos). */
-export function acceptConfirm(page: Page): void {
-	page.on('dialog', (dialog) => void dialog.accept());
+/**
+ * Confirma una acción en el diálogo propio de la app. Debe llamarse después de
+ * pulsar el botón que lo abre.
+ */
+export async function confirmSheet(page: Page, label = 'Eliminar'): Promise<void> {
+	const dialog = page.getByRole('dialog').last();
+	const confirm = dialog.getByRole('button', { name: label, exact: true });
+	await expect(confirm).toBeVisible();
+	await confirm.click();
 }
 
 /**

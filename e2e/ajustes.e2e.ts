@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { DEMO, acceptConfirm, login, submitForm } from './helpers';
+import { DEMO, confirmSheet, login, submitForm } from './helpers';
 
 test('guarda el perfil y conserva los datos al recargar', async ({ page }) => {
 	await login(page);
@@ -61,8 +61,8 @@ test('sube y elimina la foto de perfil', async ({ page }) => {
 	await page.reload();
 	await expect(page.locator('a[aria-label="Perfil y ajustes"] img')).toBeVisible();
 
-	acceptConfirm(page);
 	await page.getByRole('button', { name: 'Quitar foto' }).click();
+	await confirmSheet(page, 'Quitar foto');
 	await expect(page.getByText('Foto eliminada')).toBeVisible({ timeout: 20_000 });
 	await expect(page.locator('a[aria-label="Perfil y ajustes"] img')).toHaveCount(0);
 });

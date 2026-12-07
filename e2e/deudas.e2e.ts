@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { acceptConfirm, login } from './helpers';
+import { confirmSheet, login } from './helpers';
 
 test('registra una obligación, paga una cuota y la elimina con su movimiento', async ({ page }) => {
 	const name = `Deuda E2E ${Date.now()}`;
@@ -28,8 +28,8 @@ test('registra una obligación, paga una cuota y la elimina con su movimiento', 
 	await expect(page.getByText('$1,100.00').first()).toBeVisible({ timeout: 20_000 });
 
 	// Eliminar la deuda devuelve al listado.
-	acceptConfirm(page);
 	await page.getByRole('button', { name: 'Eliminar deuda' }).click();
+	await confirmSheet(page);
 	await expect(page).toHaveURL(/\/deudas$/);
 	await expect(page.getByText(name)).toHaveCount(0);
 
@@ -40,6 +40,7 @@ test('registra una obligación, paga una cuota y la elimina con su movimiento', 
 	await payment.click();
 	await expect(page).toHaveURL(/\/movimientos\/[0-9a-f-]{36}/);
 	await page.getByRole('button', { name: 'Eliminar movimiento' }).click();
+	await confirmSheet(page);
 	await expect(page).toHaveURL(/\/movimientos(\?.*)?$/);
 	await expect(page.getByText(new RegExp(`Pago de cuota · ${name}`))).toHaveCount(0);
 });
@@ -72,8 +73,8 @@ test('registra una deuda semanal con monto inicial y cuotas pagadas', async ({ p
 	await expect(page.getByText('2 de 26 cuotas amortizadas')).toBeVisible();
 
 	// Limpieza: la deuda no generó movimientos.
-	acceptConfirm(page);
 	await page.getByRole('button', { name: 'Eliminar deuda' }).click();
+	await confirmSheet(page);
 	await expect(page).toHaveURL(/\/deudas$/);
 	await expect(page.getByText(name)).toHaveCount(0);
 });
@@ -113,8 +114,8 @@ test('elige un icono propio por deuda y lo cambia al editarla', async ({ page })
 	await expect(heroIcon).toHaveText('home', { timeout: 20_000 });
 
 	// Limpieza.
-	acceptConfirm(page);
 	await page.getByRole('button', { name: 'Eliminar deuda' }).click();
+	await confirmSheet(page);
 	await expect(page).toHaveURL(/\/deudas$/);
 	await expect(page.getByText(name)).toHaveCount(0);
 });

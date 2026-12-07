@@ -3,6 +3,7 @@
 	import PageHeader from '#lib/components/app/PageHeader.svelte';
 	import AccountSelect from '#lib/components/ui/AccountSelect.svelte';
 	import AmountField from '#lib/components/ui/AmountField.svelte';
+	import ConfirmDialog from '#lib/components/ui/ConfirmDialog.svelte';
 	import DateField from '#lib/components/ui/DateField.svelte';
 	import Icon from '#lib/components/ui/Icon.svelte';
 	import IconPicker from '#lib/components/ui/IconPicker.svelte';
@@ -76,11 +77,18 @@
 		editFrequency === 'monthly' ? editDueDay : String(parseISODate(editFirstDue).getDate())
 	);
 
-	function confirmDelete(event: MouseEvent): void {
-		const button = event.currentTarget as HTMLButtonElement;
-		if (!window.confirm('¿Eliminar esta deuda y su historial de pagos?')) return;
+	let confirmOpen = $state(false);
+	let pendingForm = $state<HTMLFormElement | null>(null);
+
+	function requestDelete(event: MouseEvent): void {
+		pendingForm = (event.currentTarget as HTMLButtonElement).form;
+		confirmOpen = true;
+	}
+
+	function performDelete(): void {
+		if (deleting || !pendingForm) return;
 		deleting = true;
-		button.form?.requestSubmit();
+		pendingForm.requestSubmit();
 	}
 </script>
 
@@ -466,7 +474,7 @@
 				type="button"
 				class={buttonClass('danger', 'md', true)}
 				disabled={deleting}
-				onclick={confirmDelete}
+				onclick={requestDelete}
 			>
 				{#if deleting}
 					<Icon name="progress_activity" size={18} class="animate-spin" />
@@ -478,3 +486,12 @@
 		</form>
 	</section>
 </div>
+
+<ConfirmDialog
+	bind:open={confirmOpen}
+	title="¿Eliminar esta deuda?"
+	message="Se perderá también su historial de pagos."
+	icon="delete"
+	confirmLabel="Eliminar"
+	onconfirm={performDelete}
+/>

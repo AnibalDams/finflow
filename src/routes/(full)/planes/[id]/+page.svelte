@@ -3,6 +3,7 @@
 	import PageHeader from '#lib/components/app/PageHeader.svelte';
 	import AccountSelect from '#lib/components/ui/AccountSelect.svelte';
 	import AmountField from '#lib/components/ui/AmountField.svelte';
+	import ConfirmDialog from '#lib/components/ui/ConfirmDialog.svelte';
 	import DateField from '#lib/components/ui/DateField.svelte';
 	import Icon from '#lib/components/ui/Icon.svelte';
 	import OptionCards from '#lib/components/ui/OptionCards.svelte';
@@ -80,12 +81,18 @@
 		}))
 	);
 
-	function confirmDelete(event: SubmitEvent): void {
-		if (!window.confirm('¿Eliminar este plan y su historial de aportaciones?')) {
-			event.preventDefault();
-			return;
-		}
+	let confirmOpen = $state(false);
+	let pendingForm = $state<HTMLFormElement | null>(null);
+
+	function requestDelete(event: MouseEvent): void {
+		pendingForm = (event.currentTarget as HTMLButtonElement).form;
+		confirmOpen = true;
+	}
+
+	function performDelete(): void {
+		if (deleting || !pendingForm) return;
 		deleting = true;
+		pendingForm.requestSubmit();
 	}
 </script>
 
@@ -433,13 +440,13 @@
 			</form>
 		{/if}
 
-		<form
-			method="POST"
-			action="?/delete"
-			use:enhance={enhanceForm({ success: 'Plan eliminado' })}
-			onsubmit={confirmDelete}
-		>
-			<button type="submit" class={buttonClass('danger', 'md', true)} disabled={deleting}>
+		<form method="POST" action="?/delete" use:enhance={enhanceForm({ success: 'Plan eliminado' })}>
+			<button
+				type="button"
+				class={buttonClass('danger', 'md', true)}
+				disabled={deleting}
+				onclick={requestDelete}
+			>
 				{#if deleting}
 					<Icon name="progress_activity" size={18} class="animate-spin" />
 				{:else}
@@ -450,3 +457,12 @@
 		</form>
 	</section>
 </div>
+
+<ConfirmDialog
+	bind:open={confirmOpen}
+	title="¿Eliminar este plan?"
+	message="Se perderá también su historial de aportaciones."
+	icon="delete"
+	confirmLabel="Eliminar"
+	onconfirm={performDelete}
+/>

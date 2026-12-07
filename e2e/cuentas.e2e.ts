@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { acceptConfirm, login, submitForm } from './helpers';
+import { confirmSheet, login, submitForm } from './helpers';
 
 /** Enciende o apaga el interruptor "Cuenta principal" (label nativo). */
 async function setPrimary(page: Page, on: boolean): Promise<void> {
@@ -49,8 +49,8 @@ test('crea una cuenta, la marca como principal, la archiva, reactiva y elimina',
 
 	// Reactivar y eliminar (la cuenta no tiene movimientos).
 	await page.getByRole('button', { name: 'Reactivar cuenta' }).click();
-	acceptConfirm(page);
 	await page.getByRole('button', { name: 'Eliminar cuenta' }).click();
+	await confirmSheet(page);
 
 	await expect(page).toHaveURL(/\/cuentas$/);
 	await expect(page.getByText(name)).toHaveCount(0);
