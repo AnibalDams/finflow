@@ -99,7 +99,7 @@
 >
 	{#if form?.message}
 		<div
-			class="flex items-start gap-2 rounded-control bg-tertiary/8 px-3 py-2.5 text-body-sm font-medium text-tertiary"
+			class="flex items-start gap-2 rounded-control bg-error/8 px-3 py-2.5 text-body-sm font-medium text-error"
 			role="alert"
 		>
 			<Icon name="error" size={18} class="mt-0.5 shrink-0" />

@@ -95,9 +95,7 @@
 <PageHeader title={debt.name} backHref="/deudas" />
 
 <div class="space-y-4 px-4 pt-4 pb-10">
-	<section
-		class="rounded-card border border-hairline/70 bg-surface-container-lowest p-4 shadow-card"
-	>
+	<section class="rounded-card border border-hairline/70 bg-surface-container-lowest p-4">
 		<div class="flex items-start gap-3">
 			<span
 				class="flex size-11 shrink-0 items-center justify-center rounded-control bg-secondary/10 text-secondary"
@@ -190,7 +188,7 @@
 
 	{#if form?.message}
 		<div
-			class="flex items-start gap-2 rounded-control bg-tertiary/8 px-3 py-2.5 text-body-sm font-medium text-tertiary"
+			class="flex items-start gap-2 rounded-control bg-error/8 px-3 py-2.5 text-body-sm font-medium text-error"
 			role="alert"
 		>
 			<Icon name="error" size={18} class="mt-0.5 shrink-0" />
@@ -431,7 +429,7 @@
 					name="notes"
 					rows="2"
 					bind:value={editNotes}
-					class="w-full rounded-control border border-hairline bg-surface-container-lowest px-3.5 py-2.5 text-body text-ink placeholder:text-muted-soft focus:border-secondary focus:ring-3 focus:ring-secondary/12 focus:outline-none"
+					class="w-full rounded-control border border-hairline bg-surface-container-lowest px-3.5 py-2.5 text-body text-ink placeholder:text-muted-soft focus:border-primary focus:ring-3 focus:ring-primary/12 focus:outline-none"
 					placeholder="Detalles del acuerdo"></textarea>
 			</div>
 

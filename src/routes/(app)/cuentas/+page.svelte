@@ -91,41 +91,26 @@
 
 	const kpis = $derived([
 		{
+			label: 'Patrimonio neto',
+			value: formatMoney(data.totalBalance, data.currency),
+			meta: `${activeAccounts.length} ${activeAccounts.length === 1 ? 'cuenta activa' : 'cuentas activas'}`
+		},
+		{
 			label: 'Liquidez disponible',
 			value: formatMoney(liquidTotal, data.currency),
-			meta: 'Corrientes, bolsillos y efectivo',
-			icon: 'account_balance_wallet',
-			tone: 'primary' as const
+			meta: 'Corrientes, bolsillos y efectivo'
 		},
 		{
 			label: 'Ahorro acumulado',
 			value: formatMoney(savingsTotal, data.currency),
-			meta: 'Cuentas de ahorro',
-			icon: 'savings',
-			tone: 'secondary' as const
+			meta: 'Cuentas de ahorro'
 		},
 		{
 			label: 'Saldo de crédito',
 			value: formatMoney(creditTotal, data.currency),
-			meta: 'Líneas y tarjetas',
-			icon: 'credit_card',
-			tone: 'tertiary' as const
-		},
-		{
-			label: 'Patrimonio neto',
-			value: formatMoney(data.totalBalance, data.currency),
-			meta: `${activeAccounts.length} ${activeAccounts.length === 1 ? 'cuenta activa' : 'cuentas activas'}`,
-			icon: 'account_balance',
-			tone: 'ink' as const
+			meta: 'Líneas y tarjetas'
 		}
 	]);
-
-	const KPI_TONES = {
-		primary: 'bg-primary/10 text-primary',
-		secondary: 'bg-secondary/10 text-secondary',
-		tertiary: 'bg-tertiary/10 text-tertiary',
-		ink: 'bg-level-1 text-ink'
-	} as const;
 
 	const distribution = $derived(
 		groups.map((group) => ({
@@ -168,14 +153,7 @@
 <div class="space-y-4 px-4 pt-4 lg:mx-auto lg:max-w-[1440px] lg:space-y-6 lg:px-8 lg:pt-8 lg:pb-10">
 	<div class="lg:flex lg:flex-wrap lg:items-end lg:justify-between lg:gap-4">
 		<div>
-			<p
-				class="hidden text-label-sm font-semibold tracking-[0.16em] text-primary uppercase lg:block"
-			>
-				Consolidado multicuenta
-			</p>
-			<h1 class="text-title-lg text-ink lg:mt-1 lg:text-title-xl lg:tracking-tight">
-				Cuentas y gestión patrimonial
-			</h1>
+			<h1 class="text-title-lg text-ink lg:text-title-xl lg:tracking-tight">Cuentas</h1>
 			<p class="mt-1 text-body-sm text-on-surface-variant lg:text-body">
 				Organiza dónde vive tu dinero y cómo lo clasificas.
 			</p>
@@ -199,7 +177,7 @@
 
 	{#if form?.message}
 		<div
-			class="flex items-start gap-2 rounded-control bg-tertiary/8 px-3 py-2.5 text-body-sm font-medium text-tertiary"
+			class="flex items-start gap-2 rounded-control bg-error/8 px-3 py-2.5 text-body-sm font-medium text-error"
 			role="alert"
 		>
 			<Icon name="error" size={18} class="mt-0.5 shrink-0" />
@@ -208,46 +186,50 @@
 	{/if}
 
 	{#if tab === 'cuentas'}
-		<section class="rounded-panel hero-surface p-5 shadow-hero lg:hidden">
+		<section
+			class="rounded-card border border-hairline/70 bg-surface-container-lowest p-5 lg:hidden"
+		>
 			<header class="flex items-center justify-between gap-2">
-				<span class="text-label-sm font-semibold tracking-wide uppercase">Patrimonio total</span>
-				<span class="rounded-full bg-hero-overlay px-2.5 py-1 text-label-sm font-semibold">
+				<span class="text-label-sm font-medium text-muted">Patrimonio total</span>
+				<span
+					class="rounded-full bg-level-1 px-2.5 py-1 text-label-sm font-semibold text-on-surface-variant"
+				>
 					{activeAccounts.length}
 					{activeAccounts.length === 1 ? 'cuenta' : 'cuentas'}
 				</span>
 			</header>
-			<p class="mt-3 flex items-baseline gap-1.5 tnum">
-				<span class="text-[2rem] leading-none font-bold">
+			<p class="mt-2 flex items-baseline gap-1.5 tnum">
+				<span class="text-[2rem] leading-none font-bold text-ink">
 					{formatMoney(data.totalBalance, data.currency)}
 				</span>
-				<span class="text-body-sm text-hero-foreground/60">{data.currency}</span>
+				<span class="text-body-sm text-muted">{data.currency}</span>
 			</p>
-			<div class="mt-4 flex items-center gap-2 text-label-sm text-hero-foreground/70">
-				<Icon name="savings" size={16} class="text-primary-fixed" />
+			<p class="mt-2 flex items-center gap-1.5 text-label-sm text-muted">
+				<Icon name="savings" size={16} class="text-primary" />
 				El saldo se calcula con tus movimientos confirmados.
-			</div>
+			</p>
 		</section>
 
 		<section
-			class="hidden lg:grid lg:grid-cols-2 lg:gap-4 xl:grid-cols-4"
+			class="hidden rounded-card border border-hairline/70 bg-surface-container-lowest p-5 lg:block"
 			aria-label="Resumen patrimonial"
 		>
-			{#each kpis as kpi (kpi.label)}
-				<article
-					class="rounded-card border border-hairline/70 bg-surface-container-lowest p-5 shadow-card"
-				>
-					<div class="flex items-center justify-between gap-2">
-						<p class="text-label font-medium text-on-surface-variant">{kpi.label}</p>
-						<span
-							class="flex size-9 items-center justify-center rounded-control {KPI_TONES[kpi.tone]}"
-						>
-							<Icon name={kpi.icon} size={19} />
-						</span>
-					</div>
-					<p class="mt-3 tnum text-title-lg font-bold tracking-tight text-ink">{kpi.value}</p>
-					<p class="mt-1 text-body-sm text-muted">{kpi.meta}</p>
-				</article>
-			{/each}
+			<div class="grid grid-cols-12 gap-6">
+				<div class="col-span-4">
+					<p class="text-label-sm text-muted">{kpis[0].label}</p>
+					<p class="mt-1 tnum text-title-lg font-bold tracking-tight text-ink">{kpis[0].value}</p>
+					<p class="mt-1 text-body-sm text-muted">{kpis[0].meta}</p>
+				</div>
+				<div class="col-span-8 grid grid-cols-3 gap-6 border-l border-hairline pl-6">
+					{#each kpis.slice(1) as kpi (kpi.label)}
+						<div>
+							<p class="text-label-sm text-muted">{kpi.label}</p>
+							<p class="mt-1 tnum text-title-md font-bold tracking-tight text-ink">{kpi.value}</p>
+							<p class="mt-1 text-body-sm text-muted">{kpi.meta}</p>
+						</div>
+					{/each}
+				</div>
+			</div>
 		</section>
 
 		<a href="/cuentas/nueva" class={buttonClass('primary', 'lg', true, 'lg:hidden')}>
@@ -312,9 +294,7 @@
 
 			<aside class="space-y-4 xl:col-span-4">
 				{#if primaryAccount}
-					<section
-						class="rounded-card border border-hairline/70 bg-surface-container-lowest p-5 shadow-card"
-					>
+					<section class="rounded-card border border-hairline/70 bg-surface-container-lowest p-5">
 						<header class="flex items-start gap-3">
 							<span
 								class="flex size-12 shrink-0 items-center justify-center rounded-control bg-secondary/10 text-secondary"
@@ -387,9 +367,7 @@
 				{/if}
 
 				{#if distribution.length > 0}
-					<section
-						class="rounded-card border border-hairline/70 bg-surface-container-lowest p-5 shadow-card"
-					>
+					<section class="rounded-card border border-hairline/70 bg-surface-container-lowest p-5">
 						<h2 class="text-title-sm text-ink">Distribución del patrimonio</h2>
 						<div class="mt-4 space-y-3">
 							{#each distribution as group (group.kind)}
@@ -601,7 +579,7 @@
 							</div>
 
 							{#if previous[`budget-${category.id}`]}
-								<p class="mt-1.5 text-label-sm text-tertiary">
+								<p class="mt-1.5 text-label-sm text-error">
 									{previous[`budget-${category.id}`]}
 								</p>
 							{/if}

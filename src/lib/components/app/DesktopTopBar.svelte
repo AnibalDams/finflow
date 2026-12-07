@@ -114,7 +114,7 @@
 					value={searchValue}
 					placeholder="Buscar transacciones, fechas o notas…"
 					autocomplete="off"
-					class="h-10 w-full rounded-full border border-hairline bg-level-1/60 pr-3 pl-10 text-body text-ink placeholder:text-muted-soft focus:border-secondary focus:ring-3 focus:ring-secondary/12 focus:outline-none"
+					class="h-10 w-full rounded-control border border-hairline bg-level-1/60 pr-3 pl-10 text-body text-ink placeholder:text-muted-soft focus:border-primary focus:ring-3 focus:ring-primary/12 focus:outline-none"
 				/>
 			</label>
 		</form>
@@ -138,10 +138,10 @@
 			<a
 				href="/movimientos/nuevo"
 				class="inline-flex h-10 items-center gap-2 rounded-full bg-primary px-4 text-label font-semibold text-on-primary shadow-[0_8px_18px_-10px_var(--ff-glow)] transition hover:bg-primary/90"
-				aria-label="Registrar / Nuevo"
+				aria-label="Registrar movimiento"
 			>
 				<Icon name="add" size={19} />
-				<span class="hidden xl:inline">Registrar / Nuevo</span>
+				<span class="hidden xl:inline">Registrar</span>
 			</a>
 
 			<a

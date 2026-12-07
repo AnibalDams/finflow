@@ -76,19 +76,16 @@
 
 	function signedTotal(total: number): string {
 		if (total === 0) return '';
-		return `${total > 0 ? '+' : '−'}${formatMoney(Math.abs(total))}`;
+		return `${total > 0 ? '+' : '−'}${formatMoney(Math.abs(total), data.profile.currency)}`;
 	}
 </script>
 
 <div class="space-y-4 px-4 pt-4 lg:mx-auto lg:max-w-[1440px] lg:space-y-6 lg:px-8 lg:pt-8 lg:pb-10">
 	<header class="hidden flex-wrap items-end justify-between gap-4 lg:flex">
 		<div>
-			<p class="text-label-sm font-semibold tracking-[0.16em] text-primary uppercase">
-				Registro de actividad
-			</p>
-			<h1 class="mt-1 text-title-xl tracking-tight text-ink">Movimientos</h1>
+			<h1 class="text-title-xl tracking-tight text-ink">Movimientos</h1>
 			<p class="mt-1 text-body text-on-surface-variant">
-				Consulta, filtra y depura cada ingreso, gasto o transferencia de tu historial.
+				Consulta y filtra tus ingresos, gastos y transferencias.
 			</p>
 		</div>
 		<div class="flex items-center gap-2">
@@ -149,7 +146,7 @@
 					Ingresos
 				</p>
 				<p class="mt-1 truncate tnum text-title-sm font-bold text-primary lg:text-title-md">
-					+{formatMoney(data.totals.income)}
+					+{formatMoney(data.totals.income, data.profile.currency)}
 				</p>
 			</div>
 			<div class="min-w-0">
@@ -158,7 +155,7 @@
 					Gastos
 				</p>
 				<p class="mt-1 truncate tnum text-title-sm font-bold text-tertiary lg:text-title-md">
-					−{formatMoney(data.totals.expense)}
+					−{formatMoney(data.totals.expense, data.profile.currency)}
 				</p>
 			</div>
 			<div class="hidden min-w-0 lg:block">
@@ -167,7 +164,7 @@
 					Balance del mes
 				</p>
 				<p class="mt-1 truncate tnum text-title-md font-bold text-ink">
-					{formatMoney(data.totals.income - data.totals.expense)}
+					{formatMoney(data.totals.income - data.totals.expense, data.profile.currency)}
 				</p>
 			</div>
 		</div>
@@ -177,7 +174,7 @@
 		>
 			<span class="text-body-sm text-muted">Balance del mes</span>
 			<span class="tnum text-title-sm font-bold text-ink">
-				{formatMoney(data.totals.income - data.totals.expense)}
+				{formatMoney(data.totals.income - data.totals.expense, data.profile.currency)}
 			</span>
 		</div>
 	</section>
@@ -199,11 +196,11 @@
 				value={data.filters.search}
 				placeholder="Buscar concepto o nota"
 				aria-label="Buscar movimientos"
-				class="h-11 w-full rounded-full border border-hairline bg-surface-container-lowest pr-3 pl-10 text-body text-ink placeholder:text-muted-soft focus:border-secondary focus:ring-3 focus:ring-secondary/12 focus:outline-none lg:h-12 lg:pr-28"
+				class="h-11 w-full rounded-control border border-hairline bg-surface-container-lowest pr-3 pl-10 text-body text-ink placeholder:text-muted-soft focus:border-primary focus:ring-3 focus:ring-primary/12 focus:outline-none lg:h-12 lg:pr-28"
 			/>
 			<button
 				type="submit"
-				class="sr-only lg:not-sr-only lg:absolute lg:top-1/2 lg:right-2 lg:-translate-y-1/2 lg:rounded-full lg:bg-primary lg:px-4 lg:py-1.5 lg:text-label-sm lg:font-semibold lg:text-on-primary"
+				class="sr-only lg:not-sr-only lg:absolute lg:top-1/2 lg:right-2 lg:-translate-y-1/2 lg:rounded-control lg:bg-primary lg:px-4 lg:py-1.5 lg:text-label-sm lg:font-semibold lg:text-on-primary"
 			>
 				Buscar
 			</button>
@@ -211,7 +208,7 @@
 
 		<button
 			type="button"
-			class="relative flex h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-hairline bg-surface-container-lowest px-3 text-on-surface-variant transition hover:bg-level-1 lg:h-12 lg:px-4"
+			class="relative flex h-11 shrink-0 items-center justify-center gap-2 rounded-control border border-hairline bg-surface-container-lowest px-3 text-on-surface-variant transition hover:bg-level-1 lg:h-12 lg:px-4"
 			aria-label="Filtrar movimientos"
 			onclick={() => (filtersOpen = true)}
 		>
@@ -227,7 +224,7 @@
 
 		<button
 			type="button"
-			class="flex h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-hairline bg-surface-container-lowest px-3 text-on-surface-variant transition hover:bg-level-1 lg:hidden"
+			class="flex h-11 shrink-0 items-center justify-center gap-2 rounded-control border border-hairline bg-surface-container-lowest px-3 text-on-surface-variant transition hover:bg-level-1 lg:hidden"
 			aria-label="Exportar movimientos"
 			onclick={() => (exportOpen = true)}
 		>
@@ -272,10 +269,7 @@
 					<div class="rounded-card border border-hairline/70 bg-surface-container-lowest px-4">
 						<ul>
 							{#each group.items as item, index (item.id)}
-								<li
-									class="animate-stagger {index > 0 ? 'border-t border-hairline/70' : ''}"
-									style="animation-delay:{Math.min(index, 8) * 30}ms"
-								>
+								<li class={index > 0 ? 'border-t border-hairline/70' : ''}>
 									<TransactionRow
 										transaction={item}
 										currency={item.currency}

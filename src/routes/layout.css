@@ -473,11 +473,6 @@
 	width: 100%;
 }
 
-/* Aparición escalonada de filas (el retardo se pasa en línea). */
-.animate-stagger {
-	animation: finflow-rise 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
 /* Respuesta táctil inmediata en tarjetas y filas enlazadas. */
 .pressable {
 	-webkit-tap-highlight-color: transparent;
@@ -522,7 +517,6 @@
 
 	.progress-grow,
 	.animate-page-in,
-	.animate-stagger,
 	.nav-tab-indicator {
 		animation: none !important;
 	}

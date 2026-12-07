@@ -67,7 +67,7 @@
 	<div
 		class={cn(
 			'rounded-card border border-dashed p-3 transition',
-			error ? 'border-tertiary/60 bg-tertiary/4' : 'border-outline-variant bg-level-1/50'
+			error ? 'border-error/60 bg-error/4' : 'border-outline-variant bg-level-1/50'
 		)}
 	>
 		{#if file}
@@ -124,7 +124,7 @@
 	</div>
 
 	{#if error}
-		<p class="text-body-sm font-medium text-tertiary">{error}</p>
+		<p class="text-body-sm font-medium text-error">{error}</p>
 	{:else if hint}
 		<p class="text-body-sm text-muted">{hint}</p>
 	{/if}

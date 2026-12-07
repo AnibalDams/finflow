@@ -26,6 +26,13 @@
 	);
 </script>
 
+<a
+	href="#contenido"
+	class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-control focus:bg-primary focus:px-4 focus:py-2 focus:text-label focus:font-semibold focus:text-on-primary"
+>
+	Saltar al contenido
+</a>
+
 <NavProgress top="calc(env(safe-area-inset-top) + 64px)" topLg="0px" />
 
 <AppTopBar {section} profile={data.profile} alerts={data.alerts} season={data.season?.id ?? null} />
@@ -44,8 +51,9 @@
 />
 
 <main
-	class="flex w-full flex-1 flex-col pt-16 pb-28 transition-opacity duration-150 lg:pt-[72px] lg:pb-0 lg:pl-[248px]"
-	class:opacity-60={navigating.to !== null}
+	id="contenido"
+	tabindex="-1"
+	class="flex w-full flex-1 flex-col pt-16 pb-28 lg:pt-[72px] lg:pb-0 lg:pl-[248px]"
 	aria-busy={navigating.to !== null}
 >
 	{#key page.route.id}

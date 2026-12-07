@@ -69,7 +69,9 @@
 	</aside>
 
 	<div class="flex min-h-dvh flex-col lg:min-h-0 lg:justify-center lg:py-10">
-		<header class="flex flex-col items-center gap-2.5 px-6 pt-12 pt-safe pb-6 text-center lg:pt-0">
+		<header
+			class="flex flex-col items-center gap-2.5 px-6 pt-[calc(3rem_+_env(safe-area-inset-top))] pb-6 text-center lg:pt-0"
+		>
 			<span class="relative inline-flex lg:hidden">
 				<span
 					class="flex size-13 items-center justify-center rounded-card bg-primary text-on-primary shadow-fab"

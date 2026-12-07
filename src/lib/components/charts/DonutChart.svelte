@@ -56,7 +56,13 @@
 
 <div class={cn('flex flex-col items-center gap-5', className)}>
 	<div class="relative shrink-0">
-		<svg viewBox="0 0 {SIZE} {SIZE}" width={SIZE} height={SIZE} role="img" aria-label="Distribución por categoría">
+		<svg
+			viewBox="0 0 {SIZE} {SIZE}"
+			width={SIZE}
+			height={SIZE}
+			role="img"
+			aria-label="Distribución por categoría"
+		>
 			<circle
 				cx={SIZE / 2}
 				cy={SIZE / 2}
@@ -65,9 +71,8 @@
 				stroke="var(--color-level-1)"
 				stroke-width={THICKNESS}
 			/>
-			{#each slices as slice, index (slice.id)}
+			{#each slices as slice (slice.id)}
 				<circle
-					class="donut-slice"
 					cx={SIZE / 2}
 					cy={SIZE / 2}
 					r={RADIUS}
@@ -78,8 +83,6 @@
 					stroke-dashoffset={slice.offset}
 					stroke-linecap="butt"
 					transform={`rotate(-90 ${SIZE / 2} ${SIZE / 2})`}
-					style="--dash-start:{CIRCUMFERENCE};--dash-end:{slice.offset};animation-delay:{index *
-						60}ms"
 				/>
 			{/each}
 		</svg>
@@ -89,7 +92,9 @@
 			{#if centerValue}
 				<span class="tnum text-title-md font-bold text-ink">{centerValue}</span>
 				{#if centerCaption}
-					<span class="max-w-24 truncate text-body-sm font-semibold text-primary">{centerCaption}</span>
+					<span class="max-w-24 truncate text-body-sm font-semibold text-primary"
+						>{centerCaption}</span
+					>
 				{/if}
 			{:else}
 				<span class="tnum text-title-md text-ink">{formatMoney(total, currency)}</span>
@@ -98,8 +103,8 @@
 	</div>
 
 	<ul class="grid w-full grid-cols-2 gap-x-3 gap-y-3">
-		{#each slices as slice, index (slice.id)}
-			<li class="animate-stagger min-w-0" style="animation-delay:{index * 60}ms">
+		{#each slices as slice (slice.id)}
+			<li class="min-w-0">
 				<span class="flex items-center gap-2">
 					<span
 						class="size-2 shrink-0 rounded-full"
@@ -108,7 +113,7 @@
 					></span>
 					<span class="truncate text-body-sm font-medium text-on-surface">{slice.label}</span>
 				</span>
-				<span class="tnum mt-0.5 block pl-4 text-label-sm text-muted">
+				<span class="mt-0.5 block pl-4 tnum text-label-sm text-muted">
 					{formatMoney(slice.value, currency)} ({formatPercent(slice.share * 100)})
 				</span>
 			</li>
@@ -118,26 +123,3 @@
 		{/if}
 	</ul>
 </div>
-
-<style>
-	.donut-slice {
-		animation: donut-draw 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-	}
-
-	@keyframes donut-draw {
-		from {
-			stroke-dashoffset: var(--dash-start);
-			opacity: 0;
-		}
-		to {
-			stroke-dashoffset: var(--dash-end);
-			opacity: 1;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.donut-slice {
-			animation: none;
-		}
-	}
-</style>

@@ -37,7 +37,7 @@
 
 <section
 	class={cn(
-		'rounded-card border border-hairline/70 bg-surface-container-lowest shadow-card',
+		'rounded-card border border-hairline/70 bg-surface-container-lowest',
 		padded && 'p-4',
 		className
 	)}

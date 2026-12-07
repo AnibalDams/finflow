@@ -130,7 +130,7 @@
 
 	{#if data.receiptUrl}
 		<div
-			class="flex items-center gap-3 rounded-card border border-hairline bg-surface-container-lowest p-3 shadow-card"
+			class="flex items-center gap-3 rounded-card border border-hairline bg-surface-container-lowest p-3"
 		>
 			<span
 				class="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary/12 text-secondary"
@@ -166,7 +166,7 @@
 
 	{#if form?.message}
 		<div
-			class="flex items-start gap-2 rounded-control bg-tertiary/8 px-3 py-2.5 text-body-sm font-medium text-tertiary"
+			class="flex items-start gap-2 rounded-control bg-error/8 px-3 py-2.5 text-body-sm font-medium text-error"
 			role="alert"
 		>
 			<Icon name="error" size={18} class="mt-0.5 shrink-0" />

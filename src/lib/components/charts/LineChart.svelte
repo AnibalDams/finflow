@@ -31,6 +31,8 @@
 		showArea?: boolean;
 		/** Etiqueta de la fila de diferencia (solo con dos o más series). */
 		differenceLabel?: string;
+		/** Texto cuando todas las series están en cero. */
+		emptyLabel?: string;
 		class?: string;
 	}
 
@@ -42,6 +44,7 @@
 		height = 190,
 		showArea = true,
 		differenceLabel = 'Diferencia',
+		emptyLabel = 'Sin datos en el periodo',
 		class: className = ''
 	}: Props = $props();
 
@@ -86,6 +89,7 @@
 		Math.max(0, ...series.flatMap((item) => item.values.map((value) => Math.abs(value))))
 	);
 	const max = $derived(niceCeiling(rawMax));
+	const hasData = $derived(series.some((item) => item.values.some((value) => value !== 0)));
 
 	const gridLines = $derived(Array.from({ length: 5 }, (_, index) => (index / 4) * max));
 
@@ -242,234 +246,212 @@
 	}
 </script>
 
-<div
-	bind:this={container}
-	class={cn('relative w-full', className)}
-	role="slider"
-	aria-roledescription="Gráfico interactivo"
-	aria-label={ariaLabel}
-	aria-describedby={hintId}
-	aria-valuemin={1}
-	aria-valuemax={count}
-	aria-valuenow={(active?.index ?? 0) + 1}
-	aria-valuetext={activeDescription}
-	tabindex="0"
-	style="touch-action: pan-y"
-	onpointerdown={handlePointerDown}
-	onpointermove={handlePointerMove}
-	onpointerup={handlePointerUp}
-	onpointercancel={handlePointerUp}
-	onpointerleave={handlePointerLeave}
-	onkeydown={handleKeyDown}
-	onfocus={handleFocus}
-	onblur={() => (activeIndex = null)}
->
-	<svg
-		class="block w-full"
+{#if !hasData}
+	<div
+		class="flex items-center justify-center rounded-control bg-level-1/40 text-body-sm text-muted"
 		style="height:{height}px"
-		viewBox={`0 0 ${WIDTH} ${height}`}
-		preserveAspectRatio="xMidYMid meet"
-		aria-hidden="true"
 	>
-		<defs>
+		{emptyLabel}
+	</div>
+{:else}
+	<div
+		bind:this={container}
+		class={cn('relative w-full', className)}
+		role="slider"
+		aria-roledescription="Gráfico interactivo"
+		aria-label={ariaLabel}
+		aria-describedby={hintId}
+		aria-valuemin={1}
+		aria-valuemax={count}
+		aria-valuenow={(active?.index ?? 0) + 1}
+		aria-valuetext={activeDescription}
+		tabindex="0"
+		style="touch-action: pan-y"
+		onpointerdown={handlePointerDown}
+		onpointermove={handlePointerMove}
+		onpointerup={handlePointerUp}
+		onpointercancel={handlePointerUp}
+		onpointerleave={handlePointerLeave}
+		onkeydown={handleKeyDown}
+		onfocus={handleFocus}
+		onblur={() => (activeIndex = null)}
+	>
+		<svg
+			class="block w-full"
+			style="height:{height}px"
+			viewBox={`0 0 ${WIDTH} ${height}`}
+			preserveAspectRatio="xMidYMid meet"
+			aria-hidden="true"
+		>
+			<defs>
+				{#each geometry as item (item.id)}
+					{#if item.area}
+						<linearGradient id={item.id} x1="0" y1="0" x2="0" y2="1">
+							<stop offset="0%" stop-color={item.item.color} stop-opacity="0.26" />
+							<stop offset="100%" stop-color={item.item.color} stop-opacity="0" />
+						</linearGradient>
+					{/if}
+				{/each}
+			</defs>
+
+			{#each gridLines as line, index (line)}
+				<line
+					x1={PADDING.left}
+					x2={WIDTH - PADDING.right}
+					y1={yFor(line)}
+					y2={yFor(line)}
+					stroke={index === 0 ? 'var(--color-outline-variant)' : 'var(--color-hairline)'}
+					stroke-width="1"
+					stroke-dasharray={index === 0 ? undefined : '3 5'}
+				/>
+				<text
+					x={PADDING.left - 8}
+					y={yFor(line) + 3.5}
+					text-anchor="end"
+					font-size="10"
+					fill="var(--color-muted)">{axisLabel(line)}</text
+				>
+			{/each}
+
 			{#each geometry as item (item.id)}
 				{#if item.area}
-					<linearGradient id={item.id} x1="0" y1="0" x2="0" y2="1">
-						<stop offset="0%" stop-color={item.item.color} stop-opacity="0.26" />
-						<stop offset="100%" stop-color={item.item.color} stop-opacity="0" />
-					</linearGradient>
+					<path d={item.area} fill="url(#{item.id})" />
 				{/if}
 			{/each}
-		</defs>
 
-		{#each gridLines as line, index (line)}
-			<line
-				x1={PADDING.left}
-				x2={WIDTH - PADDING.right}
-				y1={yFor(line)}
-				y2={yFor(line)}
-				stroke={index === 0 ? 'var(--color-outline-variant)' : 'var(--color-hairline)'}
-				stroke-width="1"
-				stroke-dasharray={index === 0 ? undefined : '3 5'}
-			/>
-			<text
-				x={PADDING.left - 8}
-				y={yFor(line) + 3.5}
-				text-anchor="end"
-				font-size="9"
-				fill="var(--color-muted-soft)">{axisLabel(line)}</text
-			>
-		{/each}
-
-		{#each geometry as item (item.id)}
-			{#if item.area}
-				<path d={item.area} fill="url(#{item.id})" class="chart-area" />
-			{/if}
-		{/each}
-
-		{#each geometry as item (item.id)}
-			<path
-				d={item.line}
-				fill="none"
-				stroke={item.item.color}
-				stroke-width="2"
-				stroke-linecap="round"
-				stroke-linejoin="round"
-				pathLength={item.item.dashed ? undefined : 1}
-				stroke-dasharray={item.item.dashed ? '4 5' : '1'}
-				class:chart-line={!item.item.dashed}
-				class:chart-line-dashed={item.item.dashed}
-			/>
-		{/each}
-
-		{#if count <= 12}
 			{#each geometry as item (item.id)}
-				{#each item.points as point, index (index)}
-					<circle
-						class="chart-dot"
-						cx={point.x}
-						cy={point.y}
-						r="2.6"
-						fill={item.item.color}
-						style="animation-delay:{180 + index * 40}ms"
-					/>
-				{/each}
-			{/each}
-		{/if}
-
-		{#each labels as label, index (index)}
-			{#if label}
-				<text
-					x={xFor(index)}
-					y={height - 8}
-					text-anchor="middle"
-					font-size="9"
-					fill="var(--color-muted-soft)">{label}</text
-				>
-			{/if}
-		{/each}
-
-		{#if active}
-			<line
-				x1={active.x}
-				x2={active.x}
-				y1={PADDING.top - 6}
-				y2={PADDING.top + plotHeight}
-				stroke="var(--color-outline)"
-				stroke-width="1"
-				stroke-dasharray="4 4"
-				class="chart-indicator"
-			/>
-			{#each active.rows as row, index (index)}
-				<circle
-					cx={active.x}
-					cy={yFor(row.value)}
-					r="4.5"
-					fill={row.color}
-					stroke="var(--color-surface-container-lowest)"
+				<path
+					d={item.line}
+					fill="none"
+					stroke={item.item.color}
 					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					stroke-dasharray={item.item.dashed ? '4 5' : undefined}
 				/>
 			{/each}
-		{/if}
-	</svg>
 
-	{#if active}
-		<div
-			bind:clientHeight={tooltipHeight}
-			class="pointer-events-none absolute z-10 w-max max-w-[220px] rounded-control border border-hairline bg-surface-container-lowest px-3 py-2 shadow-hero"
-			style="left:{tooltipLeft}px;top:{tooltipTop}px;transform:translateX(-50%)"
-			role="status"
-			aria-live="polite"
-		>
-			{#if active.label}
-				<p class="text-label-xs font-semibold tracking-wide text-muted uppercase">
-					{active.label}
-				</p>
-			{/if}
-
-			<ul class="mt-1 space-y-1">
-				{#each active.rows as row, index (index)}
-					<li class="flex items-center justify-between gap-3">
-						<span class="flex min-w-0 items-center gap-1.5 text-body-sm text-on-surface-variant">
-							<span
-								class="size-2 shrink-0 rounded-full"
-								style="background-color:{row.color}"
-								aria-hidden="true"
-							></span>
-							<span class="truncate">{row.label}</span>
-						</span>
-						<span class="shrink-0 tnum text-label-sm font-semibold text-ink">
-							{formatMoney(row.value, currency)}
-						</span>
-					</li>
+			{#if count <= 12}
+				{#each geometry as item (item.id)}
+					{#each item.points as point, index (index)}
+						<circle cx={point.x} cy={point.y} r="2.6" fill={item.item.color} />
+					{/each}
 				{/each}
-			</ul>
-
-			{#if active.difference !== null}
-				<div
-					class="mt-1.5 flex items-center justify-between gap-3 border-t border-hairline/70 pt-1.5"
-				>
-					<span class="text-label-xs font-semibold tracking-wide text-muted uppercase">
-						{differenceLabel}
-					</span>
-					<span
-						class={cn(
-							'shrink-0 tnum text-label-sm font-semibold',
-							active.difference < 0 ? 'text-tertiary' : 'text-primary'
-						)}
-					>
-						{formatMoney(active.difference, currency, { sign: active.difference > 0 })}
-					</span>
-				</div>
 			{/if}
+
+			{#each labels as label, index (index)}
+				{#if label}
+					<text
+						x={xFor(index)}
+						y={height - 8}
+						text-anchor="middle"
+						font-size="10"
+						fill="var(--color-muted)">{label}</text
+					>
+				{/if}
+			{/each}
+
+			{#if active}
+				<line
+					x1={active.x}
+					x2={active.x}
+					y1={PADDING.top - 6}
+					y2={PADDING.top + plotHeight}
+					stroke="var(--color-outline)"
+					stroke-width="1"
+					stroke-dasharray="4 4"
+				/>
+				{#each active.rows as row, index (index)}
+					<circle
+						cx={active.x}
+						cy={yFor(row.value)}
+						r="4.5"
+						fill={row.color}
+						stroke="var(--color-surface-container-lowest)"
+						stroke-width="2"
+					/>
+				{/each}
+			{/if}
+		</svg>
+
+		{#if active}
+			<div
+				bind:clientHeight={tooltipHeight}
+				class="pointer-events-none absolute z-10 w-max max-w-[220px] rounded-control border border-hairline bg-surface-container-lowest px-3 py-2 shadow-hero"
+				style="left:{tooltipLeft}px;top:{tooltipTop}px;transform:translateX(-50%)"
+				role="status"
+				aria-live="polite"
+			>
+				{#if active.label}
+					<p class="text-label-xs font-semibold tracking-wide text-muted uppercase">
+						{active.label}
+					</p>
+				{/if}
+
+				<ul class="mt-1 space-y-1">
+					{#each active.rows as row, index (index)}
+						<li class="flex items-center justify-between gap-3">
+							<span class="flex min-w-0 items-center gap-1.5 text-body-sm text-on-surface-variant">
+								<span
+									class="size-2 shrink-0 rounded-full"
+									style="background-color:{row.color}"
+									aria-hidden="true"
+								></span>
+								<span class="truncate">{row.label}</span>
+							</span>
+							<span class="shrink-0 tnum text-label-sm font-semibold text-ink">
+								{formatMoney(row.value, currency)}
+							</span>
+						</li>
+					{/each}
+				</ul>
+
+				{#if active.difference !== null}
+					<div
+						class="mt-1.5 flex items-center justify-between gap-3 border-t border-hairline/70 pt-1.5"
+					>
+						<span class="text-label-xs font-semibold tracking-wide text-muted uppercase">
+							{differenceLabel}
+						</span>
+						<span
+							class={cn(
+								'shrink-0 tnum text-label-sm font-semibold',
+								active.difference < 0 ? 'text-tertiary' : 'text-primary'
+							)}
+						>
+							{formatMoney(active.difference, currency, { sign: active.difference > 0 })}
+						</span>
+					</div>
+				{/if}
+			</div>
+		{/if}
+	</div>
+
+	{#if series.length > 1}
+		<div class="mt-2 flex flex-wrap items-center gap-3">
+			{#each series as item (item.label)}
+				<span class="flex items-center gap-1.5 text-body-sm text-muted">
+					<span
+						class="h-0.5 w-4 rounded-full"
+						style="background-color:{item.color}"
+						aria-hidden="true"
+					></span>
+					{item.label}
+				</span>
+			{/each}
 		</div>
 	{/if}
-</div>
 
-{#if series.length > 1}
-	<div class="mt-2 flex flex-wrap items-center gap-3">
-		{#each series as item (item.label)}
-			<span class="flex items-center gap-1.5 text-body-sm text-muted">
-				<span
-					class="h-0.5 w-4 rounded-full"
-					style="background-color:{item.color}"
-					aria-hidden="true"
-				></span>
-				{item.label}
-			</span>
-		{/each}
-	</div>
+	<p id={hintId} class="chart-hint mt-1.5 text-center text-label-xs text-muted">
+		Arrastra sobre el gráfico o usa ← → para ver cada punto
+	</p>
 {/if}
 
-<p id={hintId} class="chart-hint mt-1.5 text-center text-label-xs text-muted">
-	Arrastra sobre el gráfico o usa ← → para ver cada punto
-</p>
-
 <style>
-	.chart-area {
-		animation: chart-fade 0.5s ease-out both;
-	}
-
-	.chart-line {
-		animation: line-draw 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-	}
-
-	.chart-line-dashed {
-		animation: chart-fade 0.6s ease-out 0.15s both;
-	}
-
-	.chart-dot {
-		animation: dot-in 0.35s ease-out both;
-	}
-
-	.chart-indicator {
-		animation: chart-fade 0.15s ease-out both;
-	}
-
 	div:focus-visible {
-		outline: 2px solid var(--color-secondary);
+		outline: 2px solid var(--color-primary);
 		outline-offset: 4px;
-		border-radius: 12px;
+		border-radius: var(--radius-control);
 	}
 
 	.chart-hint {
@@ -485,43 +467,6 @@
 	@media (hover: none) {
 		.chart-hint {
 			display: block;
-		}
-	}
-
-	@keyframes line-draw {
-		from {
-			stroke-dashoffset: 1;
-		}
-		to {
-			stroke-dashoffset: 0;
-		}
-	}
-
-	@keyframes chart-fade {
-		from {
-			opacity: 0;
-		}
-		to {
-			opacity: 1;
-		}
-	}
-
-	@keyframes dot-in {
-		from {
-			opacity: 0;
-		}
-		to {
-			opacity: 1;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.chart-area,
-		.chart-line,
-		.chart-line-dashed,
-		.chart-dot,
-		.chart-indicator {
-			animation: none;
 		}
 	}
 </style>

@@ -161,7 +161,7 @@
 
 	{#if form?.message}
 		<div
-			class="mt-4 flex items-start gap-2 rounded-control bg-tertiary/8 px-3 py-2.5 text-body-sm font-medium text-tertiary"
+			class="mt-4 flex items-start gap-2 rounded-control bg-error/8 px-3 py-2.5 text-body-sm font-medium text-error"
 			role="alert"
 		>
 			<Icon name="error" size={18} class="mt-0.5 shrink-0" />
@@ -324,7 +324,7 @@
 		<input type="hidden" name="monthlyPayment" value={monthly.toFixed(2)} />
 
 		<div class="space-y-1.5">
-			<p class="text-label-sm font-medium text-on-surface-variant">Régimen de tasa / interés</p>
+			<p class="text-label-sm font-medium text-on-surface-variant">Tipo de interés</p>
 			<SegmentedControl
 				name="interestKind"
 				tone="secondary"

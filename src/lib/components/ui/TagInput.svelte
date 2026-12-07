@@ -61,7 +61,7 @@
 	<input type="hidden" {name} {value} />
 
 	<div
-		class="flex flex-wrap items-center gap-2 rounded-card border border-hairline bg-surface-container-lowest p-2.5 transition focus-within:border-secondary focus-within:ring-3 focus-within:ring-secondary/12"
+		class="flex flex-wrap items-center gap-2 rounded-card border border-hairline bg-surface-container-lowest p-2.5 transition focus-within:border-primary focus-within:ring-3 focus-within:ring-primary/12"
 	>
 		{#each tags as tag (tag)}
 			<span

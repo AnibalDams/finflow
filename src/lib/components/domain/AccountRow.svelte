@@ -21,7 +21,7 @@
 		'flex items-center gap-3 rounded-card border p-3.5 transition',
 		archived
 			? 'border-hairline/70 bg-level-1/50 opacity-80 hover:border-outline-variant'
-			: 'pressable border-hairline/70 bg-surface-container-lowest shadow-card hover:border-secondary/40',
+			: 'pressable border-hairline/70 bg-surface-container-lowest hover:border-secondary/40',
 		compact && 'p-3'
 	)}
 >
@@ -39,7 +39,7 @@
 		<div class="flex items-center gap-1.5">
 			<p
 				class={cn(
-					'truncate font-semibold',
+					'line-clamp-2 font-semibold lg:line-clamp-1',
 					compact ? 'text-body-sm' : 'text-body',
 					archived ? 'text-on-surface-variant' : 'text-ink'
 				)}
@@ -48,7 +48,7 @@
 			</p>
 			{#if account.isPrimary && !archived}
 				<span
-					class="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-label-sm font-semibold text-primary"
+					class="hidden shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-label-sm font-semibold text-primary lg:inline-flex"
 				>
 					Principal
 				</span>
@@ -76,7 +76,7 @@
 		>
 			{formatMoney(account.balance, account.currency)}
 		</p>
-		<p class="text-label-sm text-muted">
+		<p class="hidden text-label-sm text-muted lg:block">
 			{archived ? 'Archivada' : `Inicial ${formatMoney(account.openingBalance, account.currency)}`}
 		</p>
 	</div>

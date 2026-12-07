@@ -50,7 +50,7 @@
 				: 'Aún no hay gastos en este periodo.';
 		}
 		if (savings > 0) {
-			return `¡Excelente control! Has gastado ${formatMoney(savings, currency)} menos que el periodo previo (${formatMoney(analytics.previousTotal, currency)}).`;
+			return `Gastaste ${formatMoney(savings, currency)} menos que el periodo previo (${formatMoney(analytics.previousTotal, currency)}).`;
 		}
 		if (savings < 0) {
 			return `Tus gastos subieron ${formatMoney(Math.abs(savings), currency)} respecto al periodo previo (${formatMoney(analytics.previousTotal, currency)}).`;
@@ -105,51 +105,6 @@
 	);
 
 	const dailyRate = $derived(analytics.total / daysInRange);
-
-	const kpis = $derived([
-		{
-			label: 'Gasto total acumulado',
-			value: formatMoney(analytics.total, currency),
-			meta: `${formatPercent(Math.abs(delta), 1)} ${delta <= 0 ? 'menos' : 'más'} que el periodo previo`,
-			icon: 'payments',
-			tone: delta <= 0 ? ('primary' as const) : ('tertiary' as const)
-		},
-		{
-			label: 'Mayor impacto',
-			value: analytics.topIncrease
-				? formatMoney(analytics.topIncrease.currentAmount, currency)
-				: '—',
-			meta: analytics.topIncrease
-				? `${analytics.topIncrease.name} · ${formatMoney(analytics.topIncrease.amount, currency)} más`
-				: 'Sin incrementos relevantes',
-			icon: 'trending_up',
-			tone: 'tertiary' as const
-		},
-		{
-			label: 'Mayor ahorro',
-			value: analytics.topDecrease
-				? formatMoney(Math.abs(analytics.topDecrease.amount), currency)
-				: '—',
-			meta: analytics.topDecrease
-				? `${analytics.topDecrease.name} · reducción del gasto`
-				: 'Aún sin reducciones comparables',
-			icon: 'savings',
-			tone: 'primary' as const
-		},
-		{
-			label: 'Ritmo de gasto diario',
-			value: `${formatMoney(dailyRate, currency)}/día`,
-			meta: `${daysInRange} días modelados`,
-			icon: 'speed',
-			tone: 'secondary' as const
-		}
-	]);
-
-	const KPI_TONES = {
-		primary: 'bg-primary/10 text-primary',
-		secondary: 'bg-secondary/10 text-secondary',
-		tertiary: 'bg-tertiary/10 text-tertiary'
-	} as const;
 
 	function budgetShare(categoryId: string): number | null {
 		const row = analytics.budgets.find((budget) => budget.id === categoryId);
@@ -263,12 +218,9 @@
 >
 	<header class="hidden flex-wrap items-end justify-between gap-4 lg:flex">
 		<div>
-			<p class="text-label-sm font-semibold tracking-[0.16em] text-primary uppercase">
-				Finflow Intelligence · Analítica de consumo
-			</p>
-			<h1 class="mt-1 text-title-xl tracking-tight text-ink">Estadísticas y rendimiento</h1>
+			<h1 class="text-title-xl tracking-tight text-ink">Métricas</h1>
 			<p class="mt-1 text-body text-on-surface-variant">
-				Diagnóstico de dispersión de capital y comparativas del periodo.
+				Tus gastos y cómo cambian periodo a periodo.
 			</p>
 		</div>
 		<div class="flex shrink-0 items-center gap-2">
@@ -334,38 +286,17 @@
 		]}
 	/>
 
-	<section
-		class="hidden lg:grid lg:grid-cols-2 lg:gap-4 xl:grid-cols-4"
-		aria-label="Indicadores del periodo"
-	>
-		{#each kpis as kpi (kpi.label)}
-			<article
-				class="rounded-card border border-hairline/70 bg-surface-container-lowest p-5 shadow-card"
-			>
-				<div class="flex items-center justify-between gap-2">
-					<p class="text-label font-medium text-on-surface-variant">{kpi.label}</p>
-					<span
-						class="flex size-9 items-center justify-center rounded-control {KPI_TONES[kpi.tone]}"
-					>
-						<Icon name={kpi.icon} size={19} />
-					</span>
-				</div>
-				<p class="mt-3 truncate text-title-md font-bold tracking-tight text-ink">{kpi.value}</p>
-				<p class="mt-1 line-clamp-2 text-body-sm text-muted">{kpi.meta}</p>
-			</article>
-		{/each}
-	</section>
-
 	<div class="lg:block lg:space-y-6 xl:grid xl:grid-cols-12 xl:items-start xl:gap-6 xl:space-y-0">
 		<div class="space-y-4 lg:space-y-6 xl:col-span-7">
 			<section
-				class="rounded-card border border-hairline/70 bg-surface-container-lowest p-4 shadow-card lg:p-5"
+				class="rounded-card border border-hairline/70 bg-surface-container-lowest p-4 lg:p-5"
 			>
 				<header class="flex items-start justify-between gap-3">
 					<div class="min-w-0">
 						<p class="text-body text-muted">Gasto total acumulado</p>
 						<p class="mt-1 flex items-baseline gap-1.5">
-							<span class="tnum text-amount font-bold text-ink">{formatMoney(analytics.total)}</span
+							<span class="tnum text-amount font-bold text-ink"
+								>{formatMoney(analytics.total, currency)}</span
 							>
 							<span class="text-body-sm font-medium text-muted">{currency}</span>
 						</p>
@@ -403,7 +334,7 @@
 
 			<section class="space-y-3">
 				<header class="flex items-center gap-2">
-					<h2 class="text-title-md text-ink">Análisis: dónde gastas más y menos</h2>
+					<h2 class="text-title-md text-ink">Dónde gastas más y menos</h2>
 				</header>
 
 				<div class="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
@@ -475,7 +406,7 @@
 
 		<div class="mt-4 space-y-4 xl:col-span-5 xl:mt-0">
 			<section
-				class="rounded-card border border-hairline/70 bg-surface-container-lowest p-4 shadow-card lg:p-5"
+				class="rounded-card border border-hairline/70 bg-surface-container-lowest p-4 lg:p-5"
 			>
 				<header class="flex items-center justify-between gap-2">
 					<h2 class="text-title-sm text-ink">Distribución de gastos</h2>
@@ -501,7 +432,7 @@
 			</section>
 
 			<section
-				class="rounded-card border border-hairline/70 bg-surface-container-lowest p-4 shadow-card lg:p-5"
+				class="rounded-card border border-hairline/70 bg-surface-container-lowest p-4 lg:p-5"
 			>
 				<h2 class="text-title-sm text-ink">Resumen comparativo</h2>
 				<dl class="mt-3 space-y-2.5 text-body-sm">
@@ -519,6 +450,12 @@
 						<dt class="text-muted">Periodo anterior</dt>
 						<dd class="tnum font-semibold text-on-surface">
 							{formatMoney(analytics.previousTotal, currency)}
+						</dd>
+					</div>
+					<div class="flex items-center justify-between gap-2">
+						<dt class="text-muted">Ritmo diario</dt>
+						<dd class="tnum font-semibold text-on-surface">
+							{formatMoney(dailyRate, currency)}/día
 						</dd>
 					</div>
 					<div class="flex items-center justify-between gap-2 border-t border-hairline pt-2.5">

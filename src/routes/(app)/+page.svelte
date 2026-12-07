@@ -19,7 +19,6 @@
 		formatMonthName,
 		parseISODate
 	} from '#lib/utils/dates';
-	import { cn } from '#lib/utils/cn';
 	import { formatMoney, formatPercent } from '#lib/utils/money';
 	import type { PageProps } from './$types';
 
@@ -90,7 +89,7 @@
 			tone: 'secondary'
 		},
 		{
-			label: 'Comprobante',
+			label: 'Ticket',
 			icon: 'document_scanner',
 			href: '/movimientos/nuevo?tipo=expense&comprobante=1',
 			tone: 'ink'
@@ -115,42 +114,24 @@
 			meta:
 				data.delta === null
 					? formatMonthName(data.monthStart)
-					: `${data.delta >= 0 ? '+' : ''}${formatPercent(data.delta, 1)} vs mes anterior`,
-			icon: 'account_balance',
-			tone: 'primary' as const,
-			progress: null
+					: `${data.delta >= 0 ? '+' : ''}${formatPercent(data.delta, 1)} vs mes anterior`
 		},
 		{
 			label: 'Ingresos del mes',
 			value: `+${formatMoney(data.income, data.currency)}`,
-			meta: formatMonthName(data.monthStart, true),
-			icon: 'south_west',
-			tone: 'primary' as const,
-			progress: null
+			meta: formatMonthName(data.monthStart, true)
 		},
 		{
 			label: 'Gastos del mes',
 			value: `−${formatMoney(data.expense, data.currency)}`,
-			meta: `${formatPercent(expenseShare, 1)} del presupuesto`,
-			icon: 'north_east',
-			tone: 'tertiary' as const,
-			progress: Math.min(100, expenseShare)
+			meta: `${formatPercent(expenseShare, 1)} del presupuesto`
 		},
 		{
 			label: 'Tasa de ahorro',
 			value: formatPercent(data.savingsRate, 1),
-			meta: `${formatMoney(data.net, data.currency)} netos este ciclo`,
-			icon: 'savings',
-			tone: 'secondary' as const,
-			progress: data.savingsRate
+			meta: `${formatMoney(data.net, data.currency)} netos este ciclo`
 		}
 	]);
-
-	const KPI_TONES = {
-		primary: 'bg-primary/10 text-primary',
-		tertiary: 'bg-tertiary/10 text-tertiary',
-		secondary: 'bg-secondary/10 text-secondary'
-	} as const;
 
 	const cashflowSeries = $derived([
 		{
@@ -189,11 +170,11 @@
 	class="space-y-5 px-4 pt-4 lg:mx-auto lg:grid lg:max-w-[1440px] lg:grid-cols-12 lg:gap-6 lg:space-y-0 lg:px-8 lg:pt-8 lg:pb-10"
 >
 	<header
-		class="flex items-start justify-between gap-3 lg:col-span-12 lg:items-center lg:rounded-card lg:border lg:border-hairline/70 lg:bg-gradient-to-r lg:from-surface-container-high lg:via-surface-container lg:to-surface-container-low lg:p-6"
+		class="flex items-start justify-between gap-3 lg:col-span-12 lg:items-center lg:rounded-card lg:border lg:border-hairline/70 lg:bg-surface-container-lowest lg:p-6"
 	>
 		<div class="min-w-0">
 			<h1 class="text-title-lg whitespace-nowrap text-ink lg:text-title-xl">
-				Hola, {firstName} <span aria-hidden="true">👋</span>
+				Hola, {firstName}
 			</h1>
 			<p class="mt-0.5 text-body text-muted">
 				{data.delta === null
@@ -323,46 +304,27 @@
 		</div>
 	</section>
 
-	<!-- KPIs de escritorio -->
+	<!-- Resumen del mes -->
 	<section
-		class="hidden lg:col-span-12 lg:grid lg:grid-cols-2 lg:gap-4 xl:grid-cols-4"
-		aria-label="Indicadores del mes"
+		class="hidden rounded-card border border-hairline/70 bg-surface-container-lowest p-5 lg:col-span-12 lg:block"
+		aria-label="Resumen del mes"
 	>
-		{#each kpis as kpi (kpi.label)}
-			<article
-				class="flex flex-col justify-between rounded-card border border-hairline/70 bg-surface-container-lowest p-5 shadow-card"
-			>
-				<div class="flex items-center justify-between gap-2">
-					<p class="text-label font-medium text-on-surface-variant">{kpi.label}</p>
-					<span
-						class="flex size-9 items-center justify-center rounded-control {KPI_TONES[kpi.tone]}"
-					>
-						<Icon name={kpi.icon} size={19} />
-					</span>
-				</div>
-				<div class="mt-4">
-					<p class="tnum text-title-lg font-bold tracking-tight text-ink">{kpi.value}</p>
-					<p class="mt-1 text-body-sm text-muted">{kpi.meta}</p>
-				</div>
-				{#if kpi.progress !== null}
-					<div class="mt-4 h-1.5 overflow-hidden rounded-full bg-level-1" aria-hidden="true">
-						<div
-							class={cn(
-								'h-full rounded-full',
-								kpi.tone === 'tertiary'
-									? 'bg-tertiary'
-									: kpi.tone === 'secondary'
-										? 'bg-secondary'
-										: 'bg-primary'
-							)}
-							style="width:{kpi.progress}%"
-						></div>
+		<div class="grid grid-cols-12 gap-6">
+			<div class="col-span-4">
+				<p class="text-label-sm text-muted">{kpis[0].label}</p>
+				<p class="mt-1 tnum text-title-lg font-bold tracking-tight text-ink">{kpis[0].value}</p>
+				<p class="mt-1 text-body-sm text-muted">{kpis[0].meta}</p>
+			</div>
+			<div class="col-span-8 grid grid-cols-3 gap-6 border-l border-hairline pl-6">
+				{#each kpis.slice(1) as kpi (kpi.label)}
+					<div>
+						<p class="text-label-sm text-muted">{kpi.label}</p>
+						<p class="mt-1 tnum text-title-md font-bold tracking-tight text-ink">{kpi.value}</p>
+						<p class="mt-1 text-body-sm text-muted">{kpi.meta}</p>
 					</div>
-				{:else}
-					<div class="mt-4 h-1.5" aria-hidden="true"></div>
-				{/if}
-			</article>
-		{/each}
+				{/each}
+			</div>
+		</div>
 	</section>
 
 	<nav class="grid grid-cols-4 gap-2 lg:hidden" aria-label="Acciones rápidas">
@@ -398,7 +360,7 @@
 	>
 		<div class="min-w-0 space-y-5 xl:col-span-8 xl:space-y-6">
 			<section
-				class="hidden rounded-card border border-hairline/70 bg-surface-container-lowest p-5 shadow-card lg:block"
+				class="hidden rounded-card border border-hairline/70 bg-surface-container-lowest p-5 lg:block"
 			>
 				<header class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 					<div>
@@ -492,7 +454,7 @@
 					]}
 				/>
 
-				<div class="rounded-card border border-hairline/70 bg-surface-container-lowest shadow-card">
+				<div class="rounded-card border border-hairline/70 bg-surface-container-lowest">
 					{#if data.recent.length === 0}
 						<EmptyState
 							icon="receipt_long"
@@ -502,10 +464,7 @@
 					{:else}
 						<ul class="px-4 lg:hidden">
 							{#each data.recent as transaction, index (transaction.id)}
-								<li
-									class="animate-stagger {index > 0 ? 'border-t border-hairline/70' : ''}"
-									style="animation-delay:{index * 35}ms"
-								>
+								<li class={index > 0 ? 'border-t border-hairline/70' : ''}>
 									<TransactionRow
 										{transaction}
 										currency={data.currency}
@@ -541,7 +500,7 @@
 			/>
 
 			<section
-				class="rounded-card border border-hairline/70 bg-surface-container-lowest p-5 shadow-card"
+				class="rounded-card border border-hairline/70 bg-surface-container-lowest p-5"
 				aria-label="Próximo pago"
 			>
 				<header class="flex items-center justify-between gap-2">
@@ -597,7 +556,7 @@
 			</section>
 
 			<section
-				class="relative overflow-hidden rounded-card border border-hairline/70 bg-gradient-to-br from-surface-container-lowest via-surface-container-low to-secondary-fixed/20 p-5 shadow-card"
+				class="relative overflow-hidden rounded-card border border-hairline/70 bg-secondary/6 p-5"
 				aria-label="Meta destacada"
 			>
 				<header class="flex items-center justify-between gap-2">
@@ -653,7 +612,7 @@
 						class="mt-4 flex h-10 items-center justify-center gap-2 rounded-control bg-secondary text-label font-semibold text-on-secondary"
 					>
 						<Icon name="add" size={17} />
-						Planificar nuevo gasto
+						Nuevo plan
 					</a>
 				{/if}
 			</section>

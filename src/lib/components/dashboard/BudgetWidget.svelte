@@ -43,7 +43,7 @@
 
 <section
 	class={cn(
-		'rounded-card border border-hairline/70 bg-surface-container-lowest p-4 shadow-card',
+		'rounded-card border border-hairline/70 bg-surface-container-lowest p-4',
 		detailed && 'p-5',
 		className
 	)}

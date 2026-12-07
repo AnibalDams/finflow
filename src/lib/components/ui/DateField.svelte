@@ -59,7 +59,7 @@
 	let openTime = $state(false);
 
 	const CONTROL =
-		'flex w-full items-center gap-2.5 rounded-card border bg-surface-container-lowest p-3 text-left shadow-card transition hover:border-secondary/40 focus-visible:border-secondary';
+		'flex w-full items-center gap-2.5 rounded-card border bg-surface-container-lowest p-3 text-left transition hover:border-primary/40 focus-visible:border-primary';
 </script>
 
 {#snippet control(
@@ -96,7 +96,7 @@
 				{#snippet trigger()}
 					<button
 						type="button"
-						class={cn(CONTROL, error ? 'border-tertiary/60' : 'border-hairline')}
+						class={cn(CONTROL, error ? 'border-error/60' : 'border-hairline')}
 						aria-haspopup="dialog"
 						aria-expanded={openDate}
 						aria-label={`${label}: ${dateText || 'sin fecha'}`}
@@ -138,8 +138,8 @@
 		<div class={cn('grid gap-2', timeName ? 'grid-cols-2' : 'grid-cols-1')}>
 			<label
 				class={cn(
-					'flex items-center gap-2.5 rounded-card border bg-surface-container-lowest p-3 shadow-card transition focus-within:border-secondary',
-					error ? 'border-tertiary/60' : 'border-hairline'
+					'flex items-center gap-2.5 rounded-card border bg-surface-container-lowest p-3 transition focus-within:border-primary',
+					error ? 'border-error/60' : 'border-hairline'
 				)}
 			>
 				<span
@@ -161,7 +161,7 @@
 
 			{#if timeName}
 				<label
-					class="flex items-center gap-2.5 rounded-card border border-hairline bg-surface-container-lowest p-3 shadow-card transition focus-within:border-secondary"
+					class="flex items-center gap-2.5 rounded-card border border-hairline bg-surface-container-lowest p-3 transition focus-within:border-primary"
 				>
 					<span
 						class="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary/12 text-secondary"
@@ -183,7 +183,7 @@
 	{/if}
 
 	{#if error}
-		<p class="text-body-sm font-medium text-tertiary">{error}</p>
+		<p class="text-body-sm font-medium text-error">{error}</p>
 	{:else if hint}
 		<p class="text-body-sm text-muted">{hint}</p>
 	{/if}

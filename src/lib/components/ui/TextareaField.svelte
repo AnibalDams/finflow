@@ -41,15 +41,15 @@
 		class={cn(
 			'w-full resize-none rounded-control border bg-surface-container-lowest px-3.5 py-3 text-body text-ink transition placeholder:text-muted-soft focus:outline-none',
 			error
-				? 'border-tertiary/60 focus:border-tertiary focus:ring-3 focus:ring-tertiary/12'
-				: 'border-hairline focus:border-secondary focus:ring-3 focus:ring-secondary/12',
+				? 'border-error/60 focus:border-error focus:ring-3 focus:ring-error/12'
+				: 'border-hairline focus:border-primary focus:ring-3 focus:ring-primary/12',
 			className
 		)}
 		aria-invalid={error ? 'true' : undefined}
 		{...rest}></textarea>
 
 	{#if error}
-		<p class="text-body-sm font-medium text-tertiary">{error}</p>
+		<p class="text-body-sm font-medium text-error">{error}</p>
 	{:else if hint}
 		<p class="text-body-sm text-muted">{hint}</p>
 	{/if}

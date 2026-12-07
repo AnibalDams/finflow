@@ -57,7 +57,7 @@
 
 	{#if file}
 		<div
-			class="flex items-center gap-3 rounded-card border border-hairline bg-surface-container-lowest p-3 shadow-card"
+			class="flex items-center gap-3 rounded-card border border-hairline bg-surface-container-lowest p-3"
 		>
 			{#if previewUrl}
 				<img
@@ -118,7 +118,7 @@
 	{/if}
 
 	{#if error}
-		<p class="text-body-sm font-medium text-tertiary">{error}</p>
+		<p class="text-body-sm font-medium text-error">{error}</p>
 	{:else if hint}
 		<p class="text-body-sm text-muted">{hint}</p>
 	{/if}

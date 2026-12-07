@@ -151,7 +151,7 @@
 		</label>
 	</div>
 	{#if previous.image}
-		<p class="mt-1.5 text-body-sm font-medium text-tertiary">{previous.image}</p>
+		<p class="mt-1.5 text-body-sm font-medium text-error">{previous.image}</p>
 	{/if}
 
 	<div class="mt-4 space-y-2">
@@ -171,7 +171,7 @@
 
 	{#if form?.message}
 		<div
-			class="mt-4 flex items-start gap-2 rounded-control bg-tertiary/8 px-3 py-2.5 text-body-sm font-medium text-tertiary"
+			class="mt-4 flex items-start gap-2 rounded-control bg-error/8 px-3 py-2.5 text-body-sm font-medium text-error"
 			role="alert"
 		>
 			<Icon name="error" size={18} class="mt-0.5 shrink-0" />
@@ -200,7 +200,7 @@
 
 		<AmountField
 			name="targetAmount"
-			label="Costo total estimado / meta monetaria"
+			label="Costo total estimado"
 			bind:value={targetAmount}
 			currency={data.currency}
 			tone="secondary"
@@ -274,7 +274,9 @@
 
 			<p class="mt-1 text-title-sm text-ink">Cuota mensual sugerida</p>
 			<p class="mt-1 flex items-baseline gap-1 tnum">
-				<span class="text-amount font-bold text-secondary">{formatMoney(plan.monthlyAmount)}</span>
+				<span class="text-amount font-bold text-secondary"
+					>{formatMoney(plan.monthlyAmount, data.currency)}</span
+				>
 				<span class="text-body-sm font-medium text-muted">/ mes</span>
 			</p>
 
@@ -283,8 +285,11 @@
 			</div>
 
 			<div class="mt-2 flex items-center justify-between gap-2 text-label-sm">
-				<span class="text-on-surface-variant">Inicias con: {formatMoney(saved)}</span>
-				<span class="text-on-surface-variant">Resta: {formatMoney(plan.remaining)}</span>
+				<span class="text-on-surface-variant">Inicias con: {formatMoney(saved, data.currency)}</span
+				>
+				<span class="text-on-surface-variant"
+					>Resta: {formatMoney(plan.remaining, data.currency)}</span
+				>
 			</div>
 
 			<p class="mt-2 text-body-sm text-on-surface-variant">
@@ -293,7 +298,7 @@
 				{:else if plan.remaining === 0}
 					¡Meta cubierta! Ya tienes el monto completo reservado.
 				{:else}
-					Necesitas ahorrar ~{formatMoney(plan.monthlyAmount)}/mes durante
+					Necesitas ahorrar ~{formatMoney(plan.monthlyAmount, data.currency)}/mes durante
 					{plan.months}
 					{plan.months === 1 ? 'mes' : 'meses'} para cumplir tu meta con holgura.
 				{/if}
@@ -302,7 +307,7 @@
 
 		<AccountSelect
 			name="accountId"
-			label="Vincular a cuenta / bolsillo"
+			label="Cuenta o bolsillo"
 			bind:value={accountId}
 			accounts={data.accounts}
 			tone="secondary"

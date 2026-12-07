@@ -25,11 +25,11 @@
 	const items = $derived<NavItem[]>([
 		{ href: '/', icon: 'grid_view', label: 'Inicio' },
 		{ href: '/movimientos', icon: 'receipt_long', label: 'Movimientos' },
-		{ href: '/cuentas', icon: 'account_balance_wallet', label: 'Cuentas / Patrimonio' },
-		{ href: '/metricas', icon: 'insights', label: 'Estadísticas / Análisis' },
-		{ href: '/planes', icon: 'savings', label: 'Planes / Metas', badge: activeGoals },
-		{ href: '/deudas', icon: 'credit_card', label: 'Gestor de Deudas', badge: activeDebts },
-		{ href: '/ajustes', icon: 'settings', label: 'Configuración' }
+		{ href: '/cuentas', icon: 'account_balance_wallet', label: 'Cuentas' },
+		{ href: '/metricas', icon: 'insights', label: 'Métricas' },
+		{ href: '/planes', icon: 'savings', label: 'Planes', badge: activeGoals },
+		{ href: '/deudas', icon: 'credit_card', label: 'Deudas', badge: activeDebts },
+		{ href: '/ajustes', icon: 'settings', label: 'Ajustes' }
 	]);
 
 	const pathname = $derived(page.url.pathname);
@@ -95,7 +95,7 @@
 				)}
 				aria-current={isActive(item.href) ? 'page' : undefined}
 			>
-				<Icon name={item.icon} size={20} filled={isActive(item.href)} />
+				<Icon name={item.icon} size={20} />
 				<span class="min-w-0 flex-1 truncate">{item.label}</span>
 				{#if item.badge && item.badge > 0}
 					<span
