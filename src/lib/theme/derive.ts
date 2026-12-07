@@ -129,6 +129,8 @@ export const TOKEN_VARS = {
 	ink: '--ff-ink',
 	muted: '--ff-muted',
 	mutedSoft: '--ff-muted-soft',
+	/** Velo de los modales; incluye su propia opacidad por modo. */
+	scrim: '--ff-scrim',
 
 	hero: '--ff-hero',
 	heroForeground: '--ff-hero-foreground',
@@ -441,6 +443,7 @@ function buildSurfaces(
 	| 'ink'
 	| 'muted'
 	| 'mutedSoft'
+	| 'scrim'
 > {
 	const { neutralHue: h, neutralChroma: c } = seeds;
 
@@ -448,6 +451,7 @@ function buildSurfaces(
 		const background = oklch(0.984, c * 0.7, h);
 		const surfaceLowest = oklch(0.999, c * 0.4, h);
 		const textBase = surfaceLowest;
+		const ink = oklchToHex(ensureContrast({ l: 0.2, c: c * 1.5, h }, textBase, 12));
 
 		return {
 			background,
@@ -465,20 +469,22 @@ function buildSurfaces(
 			hairline: oklch(0.906, c * 1.4, h),
 			outline: oklch(0.56, c * 1.3, h),
 			outlineVariant: oklch(0.8, c * 1.4, h),
-			onSurface: oklchToHex(ensureContrast({ l: 0.2, c: c * 1.5, h }, textBase, 12)),
+			onSurface: ink,
 			onSurfaceVariant: oklchToHex(ensureContrast({ l: 0.45, c: c * 1.4, h }, textBase, 7)),
-			onBackground: oklchToHex(ensureContrast({ l: 0.2, c: c * 1.5, h }, textBase, 12)),
+			onBackground: ink,
 			inverseSurface: oklch(0.27, c * 1.8, h),
 			inverseOnSurface: oklch(0.96, c * 0.5, h),
-			ink: oklchToHex(ensureContrast({ l: 0.2, c: c * 1.5, h }, textBase, 12)),
+			ink,
 			muted: oklchToHex(ensureContrast({ l: 0.57, c: c * 1.1, h }, textBase, 4.6)),
-			mutedSoft: oklchToHex(ensureContrast({ l: 0.72, c: c * 0.9, h }, textBase, 4.5))
+			mutedSoft: oklchToHex(ensureContrast({ l: 0.72, c: c * 0.9, h }, textBase, 4.5)),
+			scrim: withAlpha(ink, 0.45)
 		};
 	}
 
 	const background = oklch(0.176, c * 1.2, h);
 	const textBase = background;
 	const card = oklch(0.226, c * 1.1, h);
+	const ink = oklchToHex(ensureContrast({ l: 0.95, c: c * 0.5, h }, textBase, 12));
 
 	return {
 		background,
@@ -496,14 +502,15 @@ function buildSurfaces(
 		hairline: oklch(0.3, c * 1.1, h),
 		outline: oklch(0.58, c * 1.1, h),
 		outlineVariant: oklch(0.38, c * 1.1, h),
-		onSurface: oklchToHex(ensureContrast({ l: 0.95, c: c * 0.5, h }, textBase, 12)),
+		onSurface: ink,
 		onSurfaceVariant: oklchToHex(ensureContrast({ l: 0.8, c: c * 0.8, h }, textBase, 7)),
-		onBackground: oklchToHex(ensureContrast({ l: 0.95, c: c * 0.5, h }, textBase, 12)),
+		onBackground: ink,
 		inverseSurface: oklch(0.93, c * 0.4, h),
 		inverseOnSurface: oklch(0.2, c * 1.2, h),
-		ink: oklchToHex(ensureContrast({ l: 0.95, c: c * 0.5, h }, textBase, 12)),
+		ink,
 		muted: oklchToHex(ensureContrast({ l: 0.68, c: c * 0.9, h }, textBase, 4.6)),
-		mutedSoft: oklchToHex(ensureContrast({ l: 0.6, c: c * 0.8, h }, textBase, 4.5))
+		mutedSoft: oklchToHex(ensureContrast({ l: 0.6, c: c * 0.8, h }, textBase, 4.5)),
+		scrim: withAlpha(oklchToHex({ l: 0.06, c: c * 0.8, h }), 0.62)
 	};
 }
 

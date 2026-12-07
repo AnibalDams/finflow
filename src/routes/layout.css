@@ -81,6 +81,7 @@
 	--color-ink: var(--ff-ink);
 	--color-muted: var(--ff-muted);
 	--color-muted-soft: var(--ff-muted-soft);
+	--color-scrim: var(--ff-scrim);
 
 	/* --- Hero de saldo (antes `inverse-surface` fijo) --- */
 	--color-hero: var(--ff-hero);
@@ -234,6 +235,7 @@
 	--ff-ink: #0f172a;
 	--ff-muted: #64748b;
 	--ff-muted-soft: #94a3b8;
+	--ff-scrim: rgb(15 23 42 / 0.45);
 
 	--ff-hero: #283044;
 	--ff-hero-foreground: #eef0ff;

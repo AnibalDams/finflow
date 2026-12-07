@@ -109,7 +109,7 @@
 	>
 		<button
 			type="button"
-			class="absolute inset-0 bg-ink/45 backdrop-blur-[2px]"
+			class="absolute inset-0 bg-scrim backdrop-blur-[2px]"
 			aria-label="Cerrar"
 			onclick={close}
 			transition:fade={{ duration: motionDuration(160) }}
