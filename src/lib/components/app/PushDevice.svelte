@@ -90,7 +90,7 @@
 	{/if}
 
 	{#if push.error}
-		<p class="text-body-sm font-medium text-tertiary" role="alert">{push.error}</p>
+		<p class="text-body-sm font-medium text-error" role="alert">{push.error}</p>
 	{/if}
 
 	{#if push.state === 'active'}

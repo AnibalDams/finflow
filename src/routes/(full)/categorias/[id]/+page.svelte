@@ -44,10 +44,12 @@
 
 <PageHeader title={category.name} backHref={data.volver} />
 
-<div class="space-y-4 px-4 pt-4 pb-10 lg:mx-auto lg:w-full lg:max-w-2xl lg:space-y-5 lg:px-8 lg:pb-12">
+<div
+	class="space-y-4 px-4 pt-4 pb-10 lg:mx-auto lg:w-full lg:max-w-2xl lg:space-y-5 lg:px-8 lg:pb-12"
+>
 	{#if form?.message}
 		<div
-			class="flex items-start gap-2 rounded-control bg-tertiary/8 px-3 py-2.5 text-body-sm font-medium text-tertiary"
+			class="flex items-start gap-2 rounded-control bg-error/8 px-3 py-2.5 text-body-sm font-medium text-error"
 			role="alert"
 		>
 			<Icon name="error" size={18} class="mt-0.5 shrink-0" />
@@ -56,7 +58,9 @@
 	{/if}
 
 	{#if category.isArchived}
-		<div class="flex items-center gap-2 rounded-control bg-level-1 px-3 py-2.5 text-body-sm text-muted">
+		<div
+			class="flex items-center gap-2 rounded-control bg-level-1 px-3 py-2.5 text-body-sm text-muted"
+		>
 			<Icon name="archive" size={18} />
 			Esta categoría está archivada y no aparece en los formularios.
 		</div>

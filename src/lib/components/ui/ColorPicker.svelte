@@ -29,7 +29,7 @@
 			<label
 				class={cn(
 					'relative flex size-10 cursor-pointer items-center justify-center rounded-full transition',
-					'focus-within:ring-2 focus-within:ring-secondary focus-within:ring-offset-2 focus-within:ring-offset-surface-container-lowest',
+					'focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 focus-within:ring-offset-surface-container-lowest',
 					value === swatch &&
 						'ring-2 ring-ink/25 ring-offset-2 ring-offset-surface-container-lowest'
 				)}
@@ -53,6 +53,6 @@
 	</div>
 
 	{#if error}
-		<p class="text-body-sm font-medium text-tertiary">{error}</p>
+		<p class="text-body-sm font-medium text-error">{error}</p>
 	{/if}
 </div>

@@ -10,7 +10,7 @@ const VARIANTS: Record<ButtonVariant, string> = {
 	tonal: 'bg-primary/10 text-primary hover:bg-primary/15',
 	outline: 'border border-outline-variant bg-surface-container-lowest text-ink hover:bg-level-1',
 	ghost: 'text-on-surface-variant hover:bg-level-1',
-	danger: 'bg-tertiary text-on-tertiary hover:bg-tertiary/90'
+	danger: 'bg-error text-on-error hover:bg-error/90'
 };
 
 const SIZES: Record<ButtonSize, string> = {

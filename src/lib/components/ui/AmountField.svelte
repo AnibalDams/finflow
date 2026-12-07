@@ -54,10 +54,10 @@
 <div class={cn('space-y-1.5', className)}>
 	<div
 		class={cn(
-			'rounded-card border bg-surface-container-lowest px-4 py-4 shadow-card transition',
+			'rounded-card border bg-surface-container-lowest px-4 py-4 transition',
 			error
-				? 'border-tertiary/60'
-				: 'border-hairline focus-within:border-secondary focus-within:ring-3 focus-within:ring-secondary/12'
+				? 'border-error/60'
+				: 'border-hairline focus-within:border-primary focus-within:ring-3 focus-within:ring-primary/12'
 		)}
 	>
 		<p class="text-center text-label-sm font-medium tracking-[0.12em] text-muted uppercase">
@@ -100,6 +100,6 @@
 	</div>
 
 	{#if error}
-		<p class="text-body-sm font-medium text-tertiary">{error}</p>
+		<p class="text-body-sm font-medium text-error">{error}</p>
 	{/if}
 </div>

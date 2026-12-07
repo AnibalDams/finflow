@@ -49,7 +49,7 @@
 			></span>
 		{/if}
 		<span>
-			<Icon name={item.icon} size={22} filled={isActive(item.href)} />
+			<Icon name={item.icon} size={22} />
 		</span>
 		<span class="text-label-sm {isActive(item.href) ? 'font-semibold' : 'font-medium'}"
 			>{item.label}</span

@@ -9,7 +9,7 @@
 </script>
 
 <div class="flex min-h-dvh flex-col items-center justify-center gap-4 px-8 text-center">
-	<span class="flex size-16 items-center justify-center rounded-full bg-tertiary/10 text-tertiary">
+	<span class="flex size-16 items-center justify-center rounded-full bg-error/10 text-error">
 		<Icon name={error.status === 404 ? 'explore_off' : 'report'} size={30} />
 	</span>
 	<div class="space-y-1.5">

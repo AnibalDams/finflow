@@ -51,23 +51,17 @@
 		{
 			label: 'Deuda total pendiente',
 			value: formatMoney(data.totals.remaining, data.currency),
-			meta: `${data.active.length} ${data.active.length === 1 ? 'compromiso activo' : 'compromisos activos'}`,
-			icon: 'account_balance',
-			tone: 'tertiary' as const
+			meta: `${data.active.length} ${data.active.length === 1 ? 'compromiso activo' : 'compromisos activos'}`
 		},
 		{
 			label: 'Compromiso mensual',
 			value: formatMoney(data.totals.monthly, data.currency),
-			meta: `${data.active.length} ${data.active.length === 1 ? 'cuota activa' : 'cuotas activas'}`,
-			icon: 'event_repeat',
-			tone: 'secondary' as const
+			meta: `${data.active.length} ${data.active.length === 1 ? 'cuota activa' : 'cuotas activas'}`
 		},
 		{
 			label: 'Total amortizado',
 			value: formatMoney(data.totals.paid, data.currency),
-			meta: `${Math.round(data.totals.progress)}% de ${formatMoney(data.totals.historical, data.currency)}`,
-			icon: 'savings',
-			tone: 'primary' as const
+			meta: `${Math.round(data.totals.progress)}% de ${formatMoney(data.totals.historical, data.currency)}`
 		},
 		{
 			label: 'Proyección deuda cero',
@@ -75,18 +69,9 @@
 			meta:
 				data.active.length > 0 && data.projection.interestSaved > 0
 					? `Ahorro estimado ${formatMoney(data.projection.interestSaved, data.currency)}`
-					: 'Registra una deuda para proyectar',
-			icon: 'rocket_launch',
-			tone: 'ink' as const
+					: 'Registra una deuda para proyectar'
 		}
 	]);
-
-	const KPI_TONES = {
-		primary: 'bg-primary/10 text-primary',
-		secondary: 'bg-secondary/10 text-secondary',
-		tertiary: 'bg-tertiary/10 text-tertiary',
-		ink: 'bg-level-1 text-ink'
-	} as const;
 
 	function statusOf(debt: Debt): { label: string; tone: string } {
 		const days = daysUntil(debt.nextDueDate, now);
@@ -122,121 +107,104 @@
 <div class="space-y-4 px-4 pt-4 lg:mx-auto lg:max-w-[1440px] lg:space-y-6 lg:px-8 lg:pt-8 lg:pb-10">
 	<header class="hidden flex-wrap items-start justify-between gap-6 lg:flex">
 		<div>
-			<p
-				class="flex items-center gap-2 text-label-sm font-semibold tracking-[0.16em] text-primary uppercase"
-			>
-				<span class="size-1.5 rounded-full bg-primary-container" aria-hidden="true"></span>
-				Módulo patrimonial pasivo
-			</p>
-			<h1 class="mt-1 text-title-xl tracking-tight text-ink">Gestor de obligaciones y deudas</h1>
+			<h1 class="text-title-xl tracking-tight text-ink">Deudas</h1>
 			<p class="mt-1 max-w-2xl text-body text-on-surface-variant">
-				Monitoreo riguroso de amortizaciones, optimización de flujos y calendario de vencimientos
-				proyectado.
+				Cuotas, vencimientos y cuánto falta para saldarlas.
 			</p>
 		</div>
 		<a href="/deudas/nueva" class={buttonClass('primary', 'md', false, 'shrink-0')}>
 			<Icon name="add" size={18} />
-			Registrar nueva deuda / cuota
+			Registrar deuda
 		</a>
 	</header>
 
-	<section class="rounded-panel hero-surface p-5 shadow-hero lg:hidden">
+	<section class="rounded-card border border-hairline/70 bg-surface-container-lowest p-5 lg:hidden">
 		<header class="flex items-center justify-between gap-2">
-			<span class="flex items-center gap-1.5 text-label-sm font-semibold tracking-wide uppercase">
-				<Icon name="account_balance" size={16} class="text-primary-fixed" />
-				Estado de amortización
+			<span class="flex items-center gap-1.5 text-label-sm font-medium text-muted">
+				<Icon name="account_balance" size={16} class="text-tertiary" />
+				Deuda total pendiente
 			</span>
 			<span
-				class="flex items-center gap-1.5 rounded-full bg-hero-overlay px-2.5 py-1 text-label-sm font-semibold text-primary-fixed"
+				class="rounded-full bg-level-1 px-2.5 py-1 text-label-sm font-semibold text-on-surface-variant"
 			>
-				<span class="size-1.5 rounded-full bg-primary-container" aria-hidden="true"></span>
 				En curso
 			</span>
 		</header>
 
-		<p class="mt-4 text-label-sm font-semibold tracking-wide text-hero-foreground/60 uppercase">
-			Deuda total pendiente
-		</p>
-		<p class="mt-1 flex items-baseline gap-1.5 tnum">
-			<span class="text-[2rem] leading-none font-bold"
+		<p class="mt-2 flex items-baseline gap-1.5 tnum">
+			<span class="text-[2rem] leading-none font-bold text-ink"
 				>{formatMoney(data.totals.remaining, data.currency)}</span
 			>
-			<span class="text-body-sm text-hero-foreground/60">{data.currency}</span>
+			<span class="text-body-sm text-muted">{data.currency}</span>
 		</p>
 
 		<div class="mt-4 grid grid-cols-2 gap-2">
-			<div class="rounded-card bg-hero-overlay p-3">
-				<p class="text-label-sm text-hero-foreground/60">Compromiso mensual</p>
-				<p class="mt-0.5 tnum text-title-sm font-bold">
+			<div class="rounded-control bg-level-1/70 p-3">
+				<p class="text-label-sm text-muted">Compromiso mensual</p>
+				<p class="mt-0.5 tnum text-title-sm font-bold text-ink">
 					{formatMoney(data.totals.monthly, data.currency)}
 				</p>
-				<p class="text-label-sm text-hero-foreground/60">
+				<p class="text-label-sm text-muted">
 					{data.active.length}
 					{data.active.length === 1 ? 'cuota activa' : 'cuotas activas'}
 				</p>
 			</div>
-			<div class="rounded-card bg-hero-overlay p-3">
-				<p class="text-label-sm text-hero-foreground/60">Total amortizado</p>
-				<p class="mt-0.5 tnum text-title-sm font-bold">
+			<div class="rounded-control bg-level-1/70 p-3">
+				<p class="text-label-sm text-muted">Total amortizado</p>
+				<p class="mt-0.5 tnum text-title-sm font-bold text-ink">
 					{formatMoney(data.totals.paid, data.currency)}
 				</p>
-				<p class="text-label-sm text-hero-foreground/60">
+				<p class="text-label-sm text-muted">
 					de {formatMoney(data.totals.historical, data.currency)} hist.
 				</p>
 			</div>
 		</div>
 
 		<div class="mt-4 flex items-center justify-between text-label-sm">
-			<span class="text-hero-foreground/70">Progreso de liberación</span>
-			<span class="font-semibold text-primary-fixed">
-				{Math.round(data.totals.progress)}% pagado
-			</span>
+			<span class="text-muted">Progreso de liberación</span>
+			<span class="font-semibold text-primary">{Math.round(data.totals.progress)}% pagado</span>
 		</div>
-		<div class="mt-1.5 h-2 overflow-hidden rounded-full bg-hero-overlay" aria-hidden="true">
+		<div class="mt-1.5 h-2 overflow-hidden rounded-full bg-level-1" aria-hidden="true">
 			<div
-				class="h-full rounded-full bg-primary-container"
+				class="h-full rounded-full bg-primary"
 				style="width:{Math.min(100, data.totals.progress)}%"
 			></div>
 		</div>
 	</section>
 
 	<section
-		class="hidden lg:grid lg:grid-cols-2 lg:gap-4 xl:grid-cols-4"
+		class="hidden rounded-card border border-hairline/70 bg-surface-container-lowest p-5 lg:block"
 		aria-label="Resumen de deudas"
 	>
-		{#each kpis as kpi (kpi.label)}
-			<article
-				class="rounded-card border border-hairline/70 bg-surface-container-lowest p-5 shadow-card"
-			>
-				<div class="flex items-center justify-between gap-2">
-					<p class="text-label font-medium text-on-surface-variant">{kpi.label}</p>
-					<span
-						class="flex size-9 items-center justify-center rounded-control {KPI_TONES[kpi.tone]}"
-					>
-						<Icon name={kpi.icon} size={19} />
-					</span>
+		<div class="grid grid-cols-12 gap-6">
+			<div class="col-span-4">
+				<p class="text-label-sm text-muted">{kpis[0].label}</p>
+				<p class="mt-1 tnum text-title-lg font-bold tracking-tight text-ink">{kpis[0].value}</p>
+				<p class="mt-1 text-body-sm text-muted">{kpis[0].meta}</p>
+				<div class="mt-3 h-1.5 overflow-hidden rounded-full bg-level-1" aria-hidden="true">
+					<div
+						class="h-full rounded-full bg-primary"
+						style="width:{Math.min(100, data.totals.progress)}%"
+					></div>
 				</div>
-				<p class="mt-3 truncate tnum text-title-lg font-bold tracking-tight text-ink">
-					{kpi.value}
-				</p>
-				<p class="mt-1 text-body-sm text-muted">{kpi.meta}</p>
-				{#if kpi.label === 'Total amortizado'}
-					<div class="mt-3 h-1.5 overflow-hidden rounded-full bg-level-1" aria-hidden="true">
-						<div
-							class="h-full rounded-full bg-primary"
-							style="width:{Math.min(100, data.totals.progress)}%"
-						></div>
+			</div>
+			<div class="col-span-8 grid grid-cols-3 gap-6 border-l border-hairline pl-6">
+				{#each kpis.slice(1) as kpi (kpi.label)}
+					<div>
+						<p class="text-label-sm text-muted">{kpi.label}</p>
+						<p class="mt-1 tnum text-title-md font-bold tracking-tight text-ink">{kpi.value}</p>
+						<p class="mt-1 text-body-sm text-muted">{kpi.meta}</p>
 					</div>
-				{/if}
-			</article>
-		{/each}
+				{/each}
+			</div>
+		</div>
 	</section>
 
 	<a href="/deudas/nueva" class={buttonClass('primary', 'lg', true, 'lg:hidden')}>
 		<span class="flex size-6 items-center justify-center rounded-full border-2 border-current/70">
 			<Icon name="add" size={16} />
 		</span>
-		Registrar deuda / cuota
+		Registrar deuda
 	</a>
 
 	{#if data.alerts.length > 0}
@@ -258,8 +226,7 @@
 						</span>
 					</div>
 					<p class="mt-0.5 text-body-sm text-on-surface-variant">
-						Programa tus cuotas antes de la fecha límite para blindar tu historial y evitar cargos
-						moratorios.
+						Paga antes del vencimiento para evitar recargos.
 					</p>
 				</div>
 			</div>
@@ -285,7 +252,7 @@
 
 	<section>
 		<div class="flex items-end justify-between gap-2">
-			<h2 class="text-title-md text-ink">Obligaciones activas</h2>
+			<h2 class="text-title-md text-ink">Deudas activas</h2>
 			<span class="text-label-sm text-muted">
 				{data.active.length}
 				{data.active.length === 1 ? 'compromiso' : 'compromisos'}
@@ -316,7 +283,7 @@
 				{@const status = statusOf(debt)}
 				{@const urgent = data.urgentIds.includes(debt.id)}
 				<article
-					class="rounded-card border border-l-4 border-hairline/70 {style.accent} bg-surface-container-lowest p-3.5 shadow-card lg:p-5"
+					class="rounded-card border border-l-4 border-hairline/70 {style.accent} bg-surface-container-lowest p-3.5 lg:p-5"
 				>
 					<div class="flex items-start gap-3">
 						<span

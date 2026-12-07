@@ -60,8 +60,8 @@
 		type="button"
 		bind:this={trigger}
 		class={cn(
-			'pressable flex w-full items-center gap-3 rounded-card border bg-surface-container-lowest p-3 text-left shadow-card transition',
-			error ? 'border-tertiary/60' : 'border-hairline hover:border-outline-variant',
+			'pressable flex w-full items-center gap-3 rounded-card border bg-surface-container-lowest p-3 text-left transition',
+			error ? 'border-error/60' : 'border-hairline hover:border-outline-variant',
 			disabled && 'pointer-events-none opacity-60'
 		)}
 		aria-haspopup="listbox"
@@ -103,6 +103,6 @@
 	/>
 
 	{#if error}
-		<p class="text-body-sm font-medium text-tertiary">{error}</p>
+		<p class="text-body-sm font-medium text-error">{error}</p>
 	{/if}
 </div>

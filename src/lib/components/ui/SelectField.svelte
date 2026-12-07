@@ -58,7 +58,7 @@
 		class={cn(
 			'pressable relative flex h-12 w-full items-center gap-2 rounded-control border bg-surface-container-lowest pr-3 text-left text-body-lg text-ink transition',
 			leadingIcon ? 'pl-10.5' : 'pl-3.5',
-			error ? 'border-tertiary/60' : 'border-hairline hover:border-outline-variant',
+			error ? 'border-error/60' : 'border-hairline hover:border-outline-variant',
 			disabled && 'pointer-events-none opacity-60',
 			className
 		)}
@@ -93,7 +93,7 @@
 	/>
 
 	{#if error}
-		<p class="text-body-sm font-medium text-tertiary">{error}</p>
+		<p class="text-body-sm font-medium text-error">{error}</p>
 	{:else if hint}
 		<p class="text-body-sm text-muted">{hint}</p>
 	{/if}

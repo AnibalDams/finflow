@@ -33,7 +33,7 @@
 	}: Props = $props();
 
 	const TONES: Record<Tone, string> = {
-		danger: 'bg-tertiary/10 text-tertiary',
+		danger: 'bg-error/10 text-error',
 		warning: 'bg-warning/12 text-warning-ink',
 		info: 'bg-secondary/10 text-secondary'
 	};

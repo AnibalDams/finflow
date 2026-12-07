@@ -67,25 +67,16 @@
 
 <div class="space-y-4 px-4 pt-4 lg:mx-auto lg:max-w-[1440px] lg:space-y-6 lg:px-8 lg:pt-8 lg:pb-10">
 	<header
-		class="hidden gap-6 rounded-panel border border-hairline/70 bg-surface-container-lowest p-6 shadow-card lg:grid lg:grid-cols-1 lg:items-center xl:grid-cols-12"
+		class="hidden gap-6 rounded-panel border border-hairline/70 bg-surface-container-lowest p-6 lg:grid lg:grid-cols-1 lg:items-center xl:grid-cols-12"
 	>
 		<div class="xl:col-span-6">
-			<p
-				class="flex items-center gap-2 text-label-sm font-semibold tracking-[0.16em] text-primary uppercase"
-			>
-				<span class="size-1.5 rounded-full bg-primary" aria-hidden="true"></span>
-				Planificación estratégica
-			</p>
-			<h1 class="mt-2 text-title-xl leading-tight tracking-tight text-ink">
-				Planes futuros y wishlist inteligente
-			</h1>
+			<h1 class="text-title-xl leading-tight tracking-tight text-ink">Planes</h1>
 			<p class="mt-2 max-w-xl text-body text-on-surface-variant">
-				Visualiza, simula y materializa compras de alto impacto sin comprometer tu liquidez
-				operativa ni contraer pasivos innecesarios.
+				Ahorra para lo que quieres comprar y sigue tu avance.
 			</p>
 			<a href="/planes/nuevo" class={buttonClass('primary', 'md', false, 'mt-4')}>
 				<Icon name="add" size={18} />
-				Planificar nuevo gasto
+				Nuevo plan
 			</a>
 		</div>
 
@@ -95,7 +86,10 @@
 				{formatPercent(overallPercent, 0)}
 			</p>
 			<p class="text-body-sm text-muted">
-				{formatMoney(data.totalSaved)} / {formatMoney(data.totalTarget)}
+				{formatMoney(data.totalSaved, data.currency)} / {formatMoney(
+					data.totalTarget,
+					data.currency
+				)}
 			</p>
 			<div
 				class="mt-3 h-1.5 overflow-hidden rounded-full bg-surface-container-high"
@@ -109,57 +103,57 @@
 		</div>
 
 		<div class="rounded-card bg-secondary/8 p-4 xl:col-span-3">
-			<p class="text-label-sm text-muted">Cadencia de ahorro</p>
+			<p class="text-label-sm text-muted">Ahorro mensual</p>
 			<p class="mt-1 flex items-center gap-1.5 tnum text-title-md font-bold text-secondary">
 				<Icon name="trending_up" size={19} />
-				+{formatMoney(data.monthlySaving)}/mes
+				+{formatMoney(data.monthlySaving, data.currency)}/mes
 			</p>
 			<p class="text-body-sm text-muted">
 				{activeGoals.length}
-				{activeGoals.length === 1 ? 'objetivo activo' : 'objetivos activos'}
+				{activeGoals.length === 1 ? 'plan activo' : 'planes activos'}
 			</p>
 		</div>
 	</header>
 
-	<section class="rounded-panel hero-surface p-5 shadow-hero lg:hidden">
+	<section class="rounded-card border border-hairline/70 bg-surface-container-lowest p-5 lg:hidden">
 		<header class="flex items-center justify-between gap-2">
-			<span class="flex items-center gap-1.5 text-label-sm font-semibold tracking-wide uppercase">
-				<span class="size-1.5 rounded-full bg-primary-fixed" aria-hidden="true"></span>
-				Planes y metas futuras
+			<span class="flex items-center gap-1.5 text-label-sm font-medium text-muted">
+				<Icon name="savings" size={16} class="text-secondary" />
+				Ahorro para tus planes
 			</span>
-			<span class="rounded-full bg-hero-overlay px-2.5 py-1 text-label-sm font-semibold">
+			<span
+				class="rounded-full bg-level-1 px-2.5 py-1 text-label-sm font-semibold text-on-surface-variant"
+			>
 				{formatPercent(overallPercent, 0)} completado
 			</span>
 		</header>
 
-		<p class="mt-4 flex flex-wrap items-baseline gap-1.5">
-			<span class="tnum text-[2rem] leading-none font-bold">
-				{formatMoney(data.totalSaved)}
+		<p class="mt-2 flex flex-wrap items-baseline gap-1.5 tnum">
+			<span class="text-[2rem] leading-none font-bold text-ink">
+				{formatMoney(data.totalSaved, data.currency)}
 			</span>
-			<span class="text-body-sm text-hero-foreground/60">
-				/ {formatMoney(data.totalTarget)} meta
+			<span class="text-body-sm text-muted">
+				de {formatMoney(data.totalTarget, data.currency)}
 			</span>
 		</p>
 
-		<p class="mt-1.5 text-body-sm text-hero-foreground/70">
-			Ahorro total reservado para tus proyectos
-		</p>
+		<p class="mt-1.5 text-body-sm text-muted">Ahorro total reservado para tus proyectos.</p>
 
-		<div class="mt-4 h-2 overflow-hidden rounded-full bg-hero-overlay" aria-hidden="true">
+		<div class="mt-4 h-2 overflow-hidden rounded-full bg-level-1" aria-hidden="true">
 			<div
-				class="h-full rounded-full bg-primary-fixed"
+				class="h-full rounded-full bg-secondary"
 				style="width:{Math.min(100, overallPercent)}%"
 			></div>
 		</div>
 
 		<div class="mt-3 flex items-center justify-between gap-2 text-label-sm">
-			<span class="text-hero-foreground/70">
+			<span class="text-muted">
 				{activeGoals.length}
-				{activeGoals.length === 1 ? 'objetivo activo' : 'objetivos activos'}
+				{activeGoals.length === 1 ? 'plan activo' : 'planes activos'}
 			</span>
-			<span class="flex items-center gap-1 font-semibold text-primary-fixed">
+			<span class="flex items-center gap-1 font-semibold text-secondary">
 				<Icon name="trending_up" size={16} />
-				+{formatMoney(data.monthlySaving)}/mes
+				+{formatMoney(data.monthlySaving, data.currency)}/mes
 			</span>
 		</div>
 	</section>
@@ -168,7 +162,7 @@
 		<span class="flex size-6 items-center justify-center rounded-full border-2 border-white/70">
 			<Icon name="add" size={16} />
 		</span>
-		Planificar nuevo gasto
+		Nuevo plan
 	</a>
 
 	<SegmentedLinks
@@ -191,7 +185,7 @@
 			{@const pace = goalPace(goal, now)}
 			<a
 				href={`/planes/${goal.id}`}
-				class="group pressable block rounded-card border border-hairline/70 bg-surface-container-lowest p-3.5 shadow-card hover:border-outline-variant lg:flex lg:flex-col lg:p-5"
+				class="group pressable block rounded-card border border-hairline/70 bg-surface-container-lowest p-3.5 hover:border-outline-variant lg:flex lg:flex-col lg:p-5"
 			>
 				<div class="flex gap-3 lg:w-full lg:flex-col">
 					{#if data.images[goal.id]}
@@ -234,9 +228,9 @@
 						</p>
 
 						<p class="text-label-lg mt-2 tnum font-bold text-secondary">
-							{formatMoney(goal.savedAmount)}
+							{formatMoney(goal.savedAmount, data.currency)}
 							<span class="text-body-sm font-medium text-muted">
-								de {formatMoney(goal.targetAmount)}
+								de {formatMoney(goal.targetAmount, data.currency)}
 							</span>
 						</p>
 					</div>
@@ -261,7 +255,7 @@
 					</span>
 
 					<span class="text-label-sm font-medium text-on-surface-variant">
-						Faltan {formatMoney(plan.remaining)}
+						Faltan {formatMoney(plan.remaining, data.currency)}
 						{#if goal.targetDate}
 							· {plan.months} {plan.months === 1 ? 'mes' : 'meses'}
 						{/if}
@@ -273,7 +267,9 @@
 						class="mt-2 rounded-control bg-level-1/70 px-2.5 py-1.5 text-label-sm text-on-surface-variant"
 					>
 						Cuota sugerida:
-						<span class="tnum font-semibold text-ink">{formatMoney(plan.monthlyAmount)} / mes</span>
+						<span class="tnum font-semibold text-ink"
+							>{formatMoney(plan.monthlyAmount, data.currency)} / mes</span
+						>
 					</p>
 				{/if}
 
@@ -281,7 +277,7 @@
 					class="mt-3 hidden h-10 w-full items-center justify-center gap-2 rounded-control bg-primary text-label font-semibold text-on-primary transition group-hover:bg-primary/90 lg:flex"
 				>
 					<Icon name="savings" size={17} />
-					Aportar capital
+					Aportar
 				</span>
 			</a>
 		{:else}
@@ -311,11 +307,9 @@
 					<Icon name="auto_awesome" size={20} />
 				</span>
 				<div class="min-w-0">
-					<p class="text-title-sm font-bold text-ink">Simulador de impacto</p>
+					<p class="text-title-sm font-bold text-ink">Tu avance</p>
 					<p class="text-label-sm font-semibold text-secondary">
-						{attention.length === 0
-							? 'Proyección financiera saludable'
-							: 'Revisa el ritmo de tus planes'}
+						{attention.length === 0 ? 'Vas al día' : 'Revisa el ritmo de tus planes'}
 					</p>
 				</div>
 			</div>
@@ -324,20 +318,21 @@
 				{#if activeGoals.length === 0}
 					Crea tu primer plan para ver una proyección de tu ahorro.
 				{:else if attention.length === 0}
-					Al ritmo actual de ahorro ({formatMoney(data.monthlySaving)}/mes), cumplirás tus
+					Al ritmo actual de ahorro ({formatMoney(data.monthlySaving, data.currency)}/mes),
+					cumplirás tus
 					{activeGoals.length}
-					{activeGoals.length === 1 ? 'meta' : 'metas'} en los plazos fijados sin generar deuda.
+					{activeGoals.length === 1 ? 'plan' : 'planes'} en los plazos fijados sin generar deuda.
 				{:else}
-					Con {formatMoney(data.monthlySaving)}/mes, {attention.length} de tus
+					Con {formatMoney(data.monthlySaving, data.currency)}/mes, {attention.length} de tus
 					{activeGoals.length}
-					{activeGoals.length === 1 ? 'meta necesita' : 'metas necesitan'} un ajuste para llegar a tiempo.
+					{activeGoals.length === 1 ? 'plan necesita' : 'planes necesitan'} un ajuste para llegar a tiempo.
 				{/if}
 			</p>
 
 			<div class="mt-3 flex items-center justify-between gap-2 border-t border-secondary/15 pt-3">
 				<span class="flex items-center gap-1.5 text-label-sm text-on-surface-variant">
 					<Icon name="eco" size={16} class="text-primary" />
-					0% endeudamiento estimado
+					Sin deudas para estos planes
 				</span>
 				{#if adjustTarget}
 					<a href={`/planes/${adjustTarget.id}`} class="text-label-sm font-semibold text-secondary">
@@ -348,7 +343,7 @@
 		</section>
 
 		<section
-			class="hidden rounded-card border border-hairline/70 bg-surface-container-lowest p-5 shadow-card lg:flex lg:flex-col"
+			class="hidden rounded-card border border-hairline/70 bg-surface-container-lowest p-5 lg:flex lg:flex-col"
 			aria-label="Hitos alcanzados"
 		>
 			<header class="flex items-start justify-between gap-3">
@@ -360,13 +355,13 @@
 					</span>
 					<div>
 						<h2 class="text-title-sm text-ink">Hitos alcanzados</h2>
-						<p class="text-body-sm text-muted">Metas completadas sin endeudamiento.</p>
+						<p class="text-body-sm text-muted">Planes que ya completaste.</p>
 					</div>
 				</div>
 				<span
 					class="rounded-full bg-primary/10 px-2.5 py-1 text-label-sm font-semibold text-primary"
 				>
-					{formatMoney(completedTotal)}
+					{formatMoney(completedTotal, data.currency)}
 				</span>
 			</header>
 
@@ -396,14 +391,14 @@
 								{completed.completedAt
 									? `Completado el ${formatFullDate(completed.completedAt)}`
 									: 'Completado'}
-								· {formatMoney(completed.savedAmount)}
+								· {formatMoney(completed.savedAmount, data.currency)}
 							</p>
 						</div>
 						<span
 							class="flex shrink-0 items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-label-sm font-semibold text-primary"
 						>
 							<Icon name="check_circle" size={13} />
-							Liquidado
+							Completado
 						</span>
 					</a>
 				{:else}

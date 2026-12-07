@@ -204,7 +204,7 @@
 >
 	{#if formState?.message}
 		<div
-			class="flex items-start gap-2 rounded-control bg-tertiary/8 px-3 py-2.5 text-body-sm font-medium text-tertiary"
+			class="flex items-start gap-2 rounded-control bg-error/8 px-3 py-2.5 text-body-sm font-medium text-error"
 			role="alert"
 		>
 			<Icon name="error" size={18} class="mt-0.5 shrink-0" />
@@ -278,7 +278,7 @@
 				<label
 					class="flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-full text-label-sm font-semibold transition-colors {mode ===
 					option.value
-						? 'bg-surface-container-lowest text-ink shadow-card'
+						? 'bg-surface-container-lowest text-ink'
 						: 'text-on-surface-variant hover:text-on-surface'}"
 				>
 					<input type="radio" name="mode" value={option.value} bind:group={mode} class="sr-only" />
@@ -310,7 +310,7 @@
 				</label>
 			</div>
 			{#if errors.scheduleLightStart || errors.scheduleDarkStart}
-				<p class="text-body-sm font-medium text-tertiary">
+				<p class="text-body-sm font-medium text-error">
 					{errors.scheduleLightStart ?? errors.scheduleDarkStart}
 				</p>
 			{/if}
@@ -397,7 +397,7 @@
 			{/each}
 		</div>
 		{#if errors.palette}
-			<p class="text-body-sm font-medium text-tertiary">{errors.palette}</p>
+			<p class="text-body-sm font-medium text-error">{errors.palette}</p>
 		{/if}
 	</fieldset>
 
@@ -477,7 +477,7 @@
 							<label
 								class="flex h-9 cursor-pointer items-center justify-center rounded-full text-label-sm font-semibold transition-colors {neutral ===
 								option.value
-									? 'bg-surface-container-lowest text-ink shadow-card'
+									? 'bg-surface-container-lowest text-ink'
 									: 'text-on-surface-variant hover:text-on-surface'}"
 							>
 								<input

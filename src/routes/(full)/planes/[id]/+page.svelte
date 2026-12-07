@@ -103,22 +103,28 @@
 		<img src={data.imageUrl} alt="" class="h-44 w-full rounded-card object-cover" />
 	{/if}
 
-	<section class="rounded-card border border-hairline/70 bg-surface-container-lowest p-4 shadow-card">
+	<section class="rounded-card border border-hairline/70 bg-surface-container-lowest p-4">
 		<div class="flex flex-wrap items-center gap-2">
-			<span class="rounded-full bg-secondary/10 px-2.5 py-1 text-label-sm font-semibold text-secondary">
+			<span
+				class="rounded-full bg-secondary/10 px-2.5 py-1 text-label-sm font-semibold text-secondary"
+			>
 				{GOAL_CATEGORY_LABELS[goal.category]}
 			</span>
 			<span class="rounded-full bg-primary/10 px-2.5 py-1 text-label-sm font-semibold text-primary">
 				{GOAL_PACE_LABELS[pace]}
 			</span>
-			<span class="rounded-full bg-level-1 px-2.5 py-1 text-label-sm font-medium text-on-surface-variant">
+			<span
+				class="rounded-full bg-level-1 px-2.5 py-1 text-label-sm font-medium text-on-surface-variant"
+			>
 				{goal.targetDate ? `Meta: ${formatFullDate(goal.targetDate)}` : 'Sin fecha límite'}
 			</span>
 		</div>
 
-		<p class="tnum mt-3 text-title-lg font-bold text-ink">
+		<p class="mt-3 tnum text-title-lg font-bold text-ink">
 			{formatMoney(goal.savedAmount, data.currency)}
-			<span class="text-body font-medium text-muted">de {formatMoney(goal.targetAmount, data.currency)}</span>
+			<span class="text-body font-medium text-muted"
+				>de {formatMoney(goal.targetAmount, data.currency)}</span
+			>
 		</p>
 
 		<div class="mt-3">
@@ -126,21 +132,28 @@
 		</div>
 
 		<div class="mt-2 flex items-center justify-between text-label-sm">
-			<span class="font-semibold text-primary">{formatPercent(goal.progressPercent, 0)} completado</span>
-			<span class="text-on-surface-variant">Faltan {formatMoney(goal.remainingAmount)}</span>
+			<span class="font-semibold text-primary"
+				>{formatPercent(goal.progressPercent, 0)} completado</span
+			>
+			<span class="text-on-surface-variant"
+				>Faltan {formatMoney(goal.remainingAmount, data.currency)}</span
+			>
 		</div>
 
 		<div class="mt-4 grid grid-cols-2 gap-2 border-t border-hairline pt-3">
 			<div>
 				<p class="text-label-sm text-muted uppercase">Cuota sugerida</p>
-				<p class="tnum text-title-sm font-bold text-ink">{formatMoney(plan.monthlyAmount)}/mes</p>
+				<p class="tnum text-title-sm font-bold text-ink">
+					{formatMoney(plan.monthlyAmount, data.currency)}/mes
+				</p>
 			</div>
 			<div class="text-right">
 				<p class="text-label-sm text-muted uppercase">
 					{goal.targetDate ? 'Meses restantes' : 'Plazo estimado'}
 				</p>
 				<p class="tnum text-title-sm font-bold text-ink">
-					{plan.months} {plan.months === 1 ? 'mes' : 'meses'}
+					{plan.months}
+					{plan.months === 1 ? 'mes' : 'meses'}
 				</p>
 			</div>
 		</div>
@@ -148,7 +161,7 @@
 
 	{#if form?.message}
 		<div
-			class="flex items-start gap-2 rounded-control bg-tertiary/8 px-3 py-2.5 text-body-sm font-medium text-tertiary"
+			class="flex items-start gap-2 rounded-control bg-error/8 px-3 py-2.5 text-body-sm font-medium text-error"
 			role="alert"
 		>
 			<Icon name="error" size={18} class="mt-0.5 shrink-0" />
@@ -179,7 +192,12 @@
 				error={previous.amount}
 			/>
 
-			<DateField name="occurredAt" label="Fecha" bind:date={occurredAt} error={previous.occurredAt} />
+			<DateField
+				name="occurredAt"
+				label="Fecha"
+				bind:date={occurredAt}
+				error={previous.occurredAt}
+			/>
 
 			<TextField
 				label="Nota (opcional)"
@@ -190,7 +208,11 @@
 				error={previous.note}
 			/>
 
-			<button type="submit" class={buttonClass('primary', 'md', true)} disabled={savingContribution}>
+			<button
+				type="submit"
+				class={buttonClass('primary', 'md', true)}
+				disabled={savingContribution}
+			>
 				{#if savingContribution}
 					<Icon name="progress_activity" size={18} class="animate-spin" />
 				{:else}
@@ -207,10 +229,14 @@
 			<span class="text-label-sm text-muted">{data.contributions.length} registros</span>
 		</div>
 
-		<div class="mt-2 divide-y divide-hairline/70 rounded-card border border-hairline/70 bg-surface-container-lowest px-4">
+		<div
+			class="mt-2 divide-y divide-hairline/70 rounded-card border border-hairline/70 bg-surface-container-lowest px-4"
+		>
 			{#each data.contributions as contribution (contribution.id)}
 				<div class="flex items-center gap-3 py-3">
-					<span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+					<span
+						class="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"
+					>
 						<Icon name="savings" size={18} />
 					</span>
 					<div class="min-w-0 flex-1">
@@ -219,7 +245,7 @@
 						</p>
 						<p class="text-body-sm text-muted">{formatFullDate(contribution.occurredAt)}</p>
 					</div>
-					<span class="tnum shrink-0 text-label font-bold text-primary">
+					<span class="shrink-0 tnum text-label font-bold text-primary">
 						+{formatMoney(contribution.amount, data.currency)}
 					</span>
 				</div>
@@ -304,7 +330,9 @@
 					description={`Aportación cada día ${editReminderDay} del mes`}
 				/>
 				{#if editReminder}
-					<div class="mt-2 flex items-center justify-between gap-2 border-t border-hairline/70 pt-2.5">
+					<div
+						class="mt-2 flex items-center justify-between gap-2 border-t border-hairline/70 pt-2.5"
+					>
 						<span class="text-body-sm text-on-surface-variant">Día del recordatorio</span>
 						<button
 							type="button"

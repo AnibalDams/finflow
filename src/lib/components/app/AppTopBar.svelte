@@ -3,6 +3,7 @@
 	import PixelSprite from '#lib/components/seasonal/PixelSprite.svelte';
 	import SeasonalGarland from '#lib/components/seasonal/SeasonalGarland.svelte';
 	import Icon from '#lib/components/ui/Icon.svelte';
+	import Sheet from '#lib/components/ui/Sheet.svelte';
 	import type { DashboardAlert, Profile } from '#lib/types/domain';
 	import NotificationsSheet from './NotificationsSheet.svelte';
 
@@ -16,6 +17,7 @@
 	let { section, profile, alerts, season = null }: Props = $props();
 
 	let notificationsOpen = $state(false);
+	let menuOpen = $state(false);
 
 	const initials = $derived(
 		profile.fullName
@@ -73,6 +75,16 @@
 				{/if}
 			</button>
 
+			<button
+				type="button"
+				class="flex size-11 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-level-1 hover:text-on-surface"
+				aria-label="Más secciones"
+				aria-haspopup="dialog"
+				onclick={() => (menuOpen = true)}
+			>
+				<Icon name="menu" size={22} />
+			</button>
+
 			<a
 				href={resolve('/(app)/ajustes')}
 				class="flex size-10 items-center justify-center rounded-full"
@@ -103,3 +115,41 @@
 </header>
 
 <NotificationsSheet bind:open={notificationsOpen} {alerts} />
+
+<Sheet title="Más" subtitle="Accesos rápidos" bind:open={menuOpen}>
+	<nav class="space-y-1 pb-2" aria-label="Más secciones">
+		<a
+			href={resolve('/(app)/movimientos')}
+			class="flex items-center gap-3 rounded-control px-3 py-3 transition hover:bg-level-1"
+			onclick={() => (menuOpen = false)}
+		>
+			<span
+				class="flex size-10 shrink-0 items-center justify-center rounded-control bg-primary/10 text-primary"
+			>
+				<Icon name="receipt_long" size={20} />
+			</span>
+			<span class="min-w-0 flex-1">
+				<span class="block text-body font-medium text-ink">Movimientos</span>
+				<span class="block text-body-sm text-muted">Historial, filtros y exportación</span>
+			</span>
+			<Icon name="chevron_right" size={18} class="shrink-0 text-muted-soft" />
+		</a>
+
+		<a
+			href={resolve('/(app)/cuentas')}
+			class="flex items-center gap-3 rounded-control px-3 py-3 transition hover:bg-level-1"
+			onclick={() => (menuOpen = false)}
+		>
+			<span
+				class="flex size-10 shrink-0 items-center justify-center rounded-control bg-secondary/10 text-secondary"
+			>
+				<Icon name="account_balance_wallet" size={20} />
+			</span>
+			<span class="min-w-0 flex-1">
+				<span class="block text-body font-medium text-ink">Cuentas</span>
+				<span class="block text-body-sm text-muted">Categorías y presupuestos</span>
+			</span>
+			<Icon name="chevron_right" size={18} class="shrink-0 text-muted-soft" />
+		</a>
+	</nav>
+</Sheet>

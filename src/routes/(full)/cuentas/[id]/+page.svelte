@@ -31,13 +31,13 @@
 	let deleting = $state(false);
 	let archiveSaving = $state(false);
 
-	const kindOptions = (
-		['checking', 'savings', 'pocket', 'cash', 'credit'] as AccountKind[]
-	).map((value) => ({
-		value,
-		label: ACCOUNT_KIND_LABELS[value],
-		icon: ACCOUNT_KIND_ICONS[value]
-	}));
+	const kindOptions = (['checking', 'savings', 'pocket', 'cash', 'credit'] as AccountKind[]).map(
+		(value) => ({
+			value,
+			label: ACCOUNT_KIND_LABELS[value],
+			icon: ACCOUNT_KIND_ICONS[value]
+		})
+	);
 
 	let confirmOpen = $state(false);
 	let pendingForm = $state<HTMLFormElement | null>(null);
@@ -57,26 +57,34 @@
 <PageHeader title={account.name} backHref="/cuentas" />
 
 <div class="space-y-4 px-4 pt-4 pb-10">
-	<section class="rounded-card border border-hairline/70 bg-surface-container-lowest p-4 shadow-card">
+	<section class="rounded-card border border-hairline/70 bg-surface-container-lowest p-4">
 		<div class="flex items-center gap-3">
-			<span class="flex size-11 shrink-0 items-center justify-center rounded-control bg-secondary/10 text-secondary">
+			<span
+				class="flex size-11 shrink-0 items-center justify-center rounded-control bg-secondary/10 text-secondary"
+			>
 				<Icon name={account.icon} size={22} />
 			</span>
 			<div class="min-w-0 flex-1">
 				<div class="flex items-center gap-1.5">
 					<p class="truncate text-title-sm text-ink">{account.name}</p>
 					{#if account.isPrimary}
-						<span class="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-label-sm font-semibold text-primary">
+						<span
+							class="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-label-sm font-semibold text-primary"
+						>
 							Principal
 						</span>
 					{/if}
 					{#if account.isArchived}
-						<span class="shrink-0 rounded-full bg-level-1 px-2 py-0.5 text-label-sm font-semibold text-muted">
+						<span
+							class="shrink-0 rounded-full bg-level-1 px-2 py-0.5 text-label-sm font-semibold text-muted"
+						>
 							Archivada
 						</span>
 					{/if}
 				</div>
-				<p class="text-body-sm text-muted">{ACCOUNT_KIND_LABELS[account.kind]} · {account.currency}</p>
+				<p class="text-body-sm text-muted">
+					{ACCOUNT_KIND_LABELS[account.kind]} · {account.currency}
+				</p>
 			</div>
 		</div>
 
@@ -92,7 +100,7 @@
 
 	{#if form?.message}
 		<div
-			class="flex items-start gap-2 rounded-control bg-tertiary/8 px-3 py-2.5 text-body-sm font-medium text-tertiary"
+			class="flex items-start gap-2 rounded-control bg-error/8 px-3 py-2.5 text-body-sm font-medium text-error"
 			role="alert"
 		>
 			<Icon name="error" size={18} class="mt-0.5 shrink-0" />
@@ -110,12 +118,20 @@
 			onFinish: () => (saving = false)
 		})}
 	>
-		<section class="space-y-3 rounded-card border border-hairline/70 bg-surface-container-lowest p-4">
+		<section
+			class="space-y-3 rounded-card border border-hairline/70 bg-surface-container-lowest p-4"
+		>
 			<h2 class="text-title-sm text-ink">Datos de la cuenta</h2>
 
 			<TextField label="Nombre" name="name" bind:value={name} error={previous.name} />
 
-			<OptionCards name="kind" columns={2} options={kindOptions} bind:value={kind} error={previous.kind} />
+			<OptionCards
+				name="kind"
+				columns={2}
+				options={kindOptions}
+				bind:value={kind}
+				error={previous.kind}
+			/>
 
 			<AmountField
 				name="openingBalance"
@@ -134,7 +150,9 @@
 			</p>
 		</section>
 
-		<section class="space-y-3 rounded-card border border-hairline/70 bg-surface-container-lowest p-4">
+		<section
+			class="space-y-3 rounded-card border border-hairline/70 bg-surface-container-lowest p-4"
+		>
 			<h2 class="text-title-sm text-ink">Apariencia</h2>
 			<IconPicker name="icon" icons={ICON_CHOICES} bind:value={icon} error={previous.icon} />
 			<div class="rounded-card bg-level-1/70 p-3">

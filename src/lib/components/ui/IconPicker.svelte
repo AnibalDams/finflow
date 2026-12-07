@@ -92,7 +92,7 @@
 				onkeydown={preventSubmit}
 				placeholder="Buscar ícono o categoría"
 				aria-label="Buscar ícono"
-				class="w-full rounded-control border border-hairline bg-surface-container-lowest py-2 pr-9 pl-9 text-body text-ink placeholder:text-muted-soft focus:border-secondary focus:ring-3 focus:ring-secondary/12 focus:outline-none"
+				class="w-full rounded-control border border-hairline bg-surface-container-lowest py-2 pr-9 pl-9 text-body text-ink placeholder:text-muted-soft focus:border-primary focus:ring-3 focus:ring-primary/12 focus:outline-none"
 			/>
 			{#if query}
 				<button
@@ -199,6 +199,6 @@
 	{/if}
 
 	{#if error}
-		<p class="text-body-sm font-medium text-tertiary">{error}</p>
+		<p class="text-body-sm font-medium text-error">{error}</p>
 	{/if}
 </div>
